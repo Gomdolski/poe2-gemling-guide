@@ -25,6 +25,8 @@ h3{font-size:18px;line-height:1.35;margin:0 0 6px}
 p{margin:0;max-width:70ch}h2+p{margin-top:8px;color:var(--soft)}
 a{color:var(--acc)}
 header.band{padding-block:24px 14px}header p{margin-top:8px;color:var(--soft)}
+.char{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;max-width:none}header .char{margin-top:14px;font-size:14px}
+.go{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;background:var(--acc);color:var(--on);font-weight:700;font-size:15px;text-decoration:none}.go:hover{text-decoration:underline}
 .jump{display:flex;flex-wrap:wrap;gap:2px 18px;margin-top:8px}.jump a{padding:9px 0;font-weight:500;font-size:15px}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
@@ -86,6 +88,7 @@ footer{font-size:14px;color:var(--soft)}footer p{max-width:88ch}footer p+p{margi
 <h1>젬링 소이 사격 안내서</h1>
 <p>소이 사격으로 불을 붙이고, 기름 유탄으로 그 불을 옆으로 번지게 하는 석궁 빌드예요. 단계를 누르면 지도, 장비, 스킬이 같이 바뀌어요.</p>
 <p style="font-size:15px"><b>12월 29일에 고친 것:</b> 레벨 100까지 찍을 칸, 전직 트리, 칸마다 이름과 효과, 단계별 장비 순서. 힘, 민첩, 지능 칸과 무기 세트를 글자와 모양으로 구분</p>
+<p class="char"><a class="go" href="https://poe.ninja/ko/poe2/profile/dori-2758/conquerorsofwraeclast/character/%EA%B8%B8%EC%AD%89%EB%8F%84%EB%A6%AC" target="_blank" rel="noopener noreferrer">캐릭터 보기 (poe.ninja)</a><span>게임에서 캐릭터 선택 화면에 나갔다 오면 몇 분 안에 새 장비로 바뀌어요.</span></p>
 <nav class="jump" aria-label="바로 가기"><a href="#mapS">패시브</a><a href="#ascS">전직</a><a href="#order">찍는 순서</a><a href="#gear">장비</a><a href="#skills">스킬</a><a href="#play">조작</a><a href="#help">안 될 때</a></nav>
 </div></header>
 <nav class="stage" aria-label="단계 고르기"><div class="in" id="stages"></div></nav>
