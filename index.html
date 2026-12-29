@@ -13,7 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#16181b);--ink:light-dark(#1d2024,#e9ebee);--soft:light-dark(#5a616b,#a5acb6);--line:light-dark(#e2e5e9,#2e3238);--pale:light-dark(#f5f6f7,#1c1f23);--map:light-dark(#20242a,#101215);--acc:light-dark(#9a4a2a,#eda585);--on:light-dark(#ffffff,#16181b);
---s1:#f0bd55;--s2:#b99af5;--str:light-dark(#c0392b,#f08a7d);--dex:light-dark(#23804a,#74cf95);--int:light-dark(#2f5fc0,#93b4ff)}
+--s1:#ffce63;--s2:#ab86ff;--str:light-dark(#c0392b,#f08a7d);--dex:light-dark(#23804a,#74cf95);--int:light-dark(#2f5fc0,#93b4ff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:84px}
@@ -45,7 +45,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .tip>b{display:block;font-size:16px;color:#fff}.tip.N b,.tip.J b{color:#f2cf85}.tip.K b{color:#ffb27a}
 .tip span{display:block;color:#a9b8ff}.tip small{display:block;margin-top:7px;padding-top:6px;border-top:1px solid #ffffff26;font-size:13px;color:#c3c8d0}
 .key{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:10px;font-size:14px;color:var(--soft)}
-.key i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px;border:1px solid #0003}
+.key span{display:inline-flex;align-items:center;gap:6px}.ico{flex:none;display:inline-block;vertical-align:-5px;font-family:inherit}
 .todo ul{margin:12px 0 0;padding:0 0 0 1.15em;display:grid;gap:8px}.todo li::marker{color:var(--acc)}
 .next{display:flex;align-items:center;gap:12px;width:100%;margin:14px 0 0;padding:10px 14px;min-height:56px;text-align:left;border:1px solid var(--acc);border-radius:8px;background:var(--bg)}
 .next small{display:block;font-size:14px;color:var(--soft);line-height:1.35}
@@ -74,8 +74,7 @@ table{border-collapse:collapse;width:100%;margin-top:24px;font-size:15px}
 th,td{text-align:left;vertical-align:top;padding:10px 16px 10px 0;border-top:1px solid var(--line)}thead th{border-top:0;color:var(--soft);font-weight:500;font-size:14px}tbody th{white-space:nowrap;font-size:16px}
 .sk{display:grid;gap:4px 28px;border-top:1px solid var(--line);padding:16px 0}@media(min-width:820px){.sk{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}}
 .en{font-size:14px;color:var(--soft)}.sk p{font-size:15px;color:var(--soft);margin-top:4px}
-.sup{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:6px}.sup li{display:grid;grid-template-columns:14px minmax(0,1fr);gap:9px;font-size:15px;line-height:1.45}.sup i{width:12px;height:12px;border-radius:3px;margin-top:5px}.sup span{color:var(--soft)}
-.s{background:var(--str)}.d{background:var(--dex)}.n{background:var(--int)}
+.sup{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:6px}.sup li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:9px;font-size:15px;line-height:1.45}.sup i{line-height:0;font-style:normal}.sup span{color:var(--soft)}
 ol.t{margin:8px 0 0;padding-left:1.25em}ol.t li{margin-bottom:7px}
 dl{margin:16px 0 0}dt{font-weight:700;font-size:16px;border-top:1px solid var(--line);padding-top:11px}dd{margin:2px 0 13px;color:var(--soft);font-size:15px}dd b,.rank span b,.flow p b{color:var(--ink)}
 footer{font-size:14px;color:var(--soft)}footer p{max-width:88ch}footer p+p{margin-top:8px}
@@ -86,7 +85,7 @@ footer{font-size:14px;color:var(--soft)}footer p{max-width:88ch}footer p+p{margi
 <header class="band"><div class="in">
 <h1>젬링 소이 사격 안내서</h1>
 <p>소이 사격으로 불을 붙이고, 기름 유탄으로 그 불을 옆으로 번지게 하는 석궁 빌드예요. 단계를 누르면 지도, 장비, 스킬이 같이 바뀌어요.</p>
-<p style="font-size:15px"><b>12월 29일에 고친 것:</b> 레벨 100까지 찍을 칸, 전직 트리, 칸마다 이름과 효과, 단계별 장비 순서</p>
+<p style="font-size:15px"><b>12월 29일에 고친 것:</b> 레벨 100까지 찍을 칸, 전직 트리, 칸마다 이름과 효과, 단계별 장비 순서. 힘, 민첩, 지능 칸과 무기 세트를 글자와 모양으로 구분</p>
 <nav class="jump" aria-label="바로 가기"><a href="#mapS">패시브</a><a href="#ascS">전직</a><a href="#order">찍는 순서</a><a href="#gear">장비</a><a href="#skills">스킬</a><a href="#play">조작</a><a href="#help">안 될 때</a></nav>
 </div></header>
 <nav class="stage" aria-label="단계 고르기"><div class="in" id="stages"></div></nav>
@@ -106,7 +105,7 @@ footer{font-size:14px;color:var(--soft)}footer p{max-width:88ch}footer p+p{margi
 <h2>전직은 이 순서로 2포인트씩</h2>
 <p>작은 칸을 먼저 찍고 같은 번호의 큰 칸을 찍어요.</p>
 <div class="asc"><div class="ascmap" id="ascM"></div>
-<ol class="flow"><li><span class="no" style="background:#f0bd55;color:#16181b">1</span><b>미덕의 정수</b><em>2막 세케마의 시련</em><p>고결한 방어막을 줘요. 생명력, 방어, 재생이 쌓이는 보호막이에요. 정신력을 안 먹어요.</p></li><li><span class="no" style="background:#f0bd55;color:#16181b">2</span><b>고급 마석학</b><em>3막 혼돈의 시련</em><p>젬 퀄리티에 효과가 하나 더 붙어요. 소이 사격은 파편이 늘고, 기름 유탄은 저항을 더 깎아요.</p></li><li><span class="no" style="background:#f0bd55;color:#16181b">3</span><b>마석 이식</b><em>맵 들어가기 전</em><p><b>민첩</b>을 고르세요. 두 주력 스킬 레벨이 2씩 올라요. 누르면 이름이 동작성 이식물로 바뀌어요.</p></li><li><span class="no" style="background:#f0bd55;color:#16181b">4</span><b>마석 징</b><em>맵에서</em><p>가장 많이 낀 보조 젬 색에 따라 보너스를 줘요. 세 색 개수를 똑같이 맞추면 셋 다 받아요.</p></li></ol></div>
+<ol class="flow"><li><span class="no" style="background:#ffce63;color:#16181b">1</span><b>미덕의 정수</b><em>2막 세케마의 시련</em><p>고결한 방어막을 줘요. 생명력, 방어, 재생이 쌓이는 보호막이에요. 정신력을 안 먹어요.</p></li><li><span class="no" style="background:#ffce63;color:#16181b">2</span><b>고급 마석학</b><em>3막 혼돈의 시련</em><p>젬 퀄리티에 효과가 하나 더 붙어요. 소이 사격은 파편이 늘고, 기름 유탄은 저항을 더 깎아요.</p></li><li><span class="no" style="background:#ffce63;color:#16181b">3</span><b>마석 이식</b><em>맵 들어가기 전</em><p><b>민첩</b>을 고르세요. 두 주력 스킬 레벨이 2씩 올라요. 누르면 이름이 동작성 이식물로 바뀌어요.</p></li><li><span class="no" style="background:#ffce63;color:#16181b">4</span><b>마석 징</b><em>맵에서</em><p>힘, 민첩, 지능 보조 젬 중 가장 많이 낀 쪽에 따라 보너스를 줘요. 셋의 개수를 똑같이 맞추면 다 받아요.</p></li></ol></div>
 </div></section>
 <section class="band" id="backS" hidden><div class="in" id="back"></div></section>
 <section class="band" id="order"><div class="in">
@@ -117,14 +116,14 @@ footer{font-size:14px;color:var(--soft)}footer p{max-width:88ch}footer p+p{margi
 <section class="band pale" id="gear"><div class="in" id="gearB"></div></section>
 <section class="band" id="skills"><div class="in">
 <h2>스킬과 보조 젬</h2>
-<p>적힌 순서대로 끼우면 돼요. 앞의 색은 <b style="color:var(--str)">힘</b>, <b style="color:var(--dex)">민첩</b>, <b style="color:var(--int)">지능</b> 젬이라는 뜻이고, 하나 끼울 때마다 그 능력치가 5씩 필요해요. 등급 2는 2막, 3은 3막, 4는 4막, 5는 5막쯤부터 나와요.</p>
+<p>적힌 순서대로 끼우면 돼요. 앞의 <b>힘, 민, 지</b>는 힘, 민첩, 지능 젬이라는 뜻이고, 하나 끼울 때마다 그 능력치가 5씩 필요해요. 등급 2는 2막, 3은 3막, 4는 4막, 5는 5막쯤부터 나와요.</p>
 <div id="sk" style="margin-top:18px"></div>
 <h3 style="margin-top:32px">무기 세트 나누는 법</h3>
 <p>소이 사격으로 바꿀 때 한 번만 하면 돼요.</p>
 <ol style="max-width:70ch">
 <li>석궁은 <b>하나만</b> 써요. 장비 창 무기 칸 위의 세트 표시(I, II)를 오른쪽 클릭하면 그 석궁을 두 세트에서 같이 써요.</li>
 <li>스킬 창(G)에서 스킬을 누르고 무기 세트 체크를 <b>하나만</b> 남겨요. 소이 사격은 I만, 기름 유탄은 II만이에요.</li>
-<li>패시브 창에서 세트를 고르고 찍어요. 지도의 노란 칸은 I, 보라 칸은 II예요.</li>
+<li>패시브 창에서 세트를 고르고 찍어요. 지도에서 번호 옆에 I이 붙은 칸은 세트 I, II가 붙은 칸은 세트 II예요.</li>
 <li>이제 스킬을 누르면 무기가 알아서 바뀌어요. 안 바뀌면 체크가 둘 다 켜져 있는지 봐요.</li>
 </ol>
 <p>1~3막에서 헷갈리면 석궁 하나만 끼고 두 스킬 다 I만 켜요. 이때는 세트별 패시브가 없어서 패시브 손해가 없어요.</p>
@@ -150,7 +149,7 @@ footer{font-size:14px;color:var(--soft)}footer p{max-width:88ch}footer p+p{margi
 <dt>피해가 이상하게 낮아요</dt><dd>소이 사격은 무기 세트 1, 기름 유탄은 세트 2에만 묶여 있는지 봐요. 같은 석궁을 두 세트에 다 써야 해요. 이게 틀리면 패시브 절반이 안 먹어요.</dd>
 <dt>불이 안 번져요</dt><dd>기름 유탄에 폭발 투사체 I과 짧은 퓨즈가 있는지 확인해요. 불바닥에 새 기름이 닿아야 번져요.</dd></dl>
 <dl style="margin-top:0">
-<dt>유탄이 자꾸 비어요</dt><dd>특수 대포와 척탄병부터 찍고, 기름 유탄 퀄리티를 20%까지 올려요. "유탄 스킬이 투사체 1개 추가 발사"가 붙은 석궁(포격, 공성)은 던질 때마다 유탄을 하나 더 써서 더 빨리 비어요. 유탄이 모자라면 피해요.</dd>
+<dt>유탄이 자꾸 비어요</dt><dd>특수 대포와 척탄병부터 찍고, 기름 유탄 퀄리티를 20%까지 올려요. "유탄 스킬이 투사체 1개 추가 발사"가 붙은 석궁(포격, 공성)은 던질 때마다 유탄을 하나 더 써서 더 빨리 비어요. <b>다중 사격</b>도 똑같아요. 1.0부터 추가 유탄은 양옆으로 퍼지지 않고 같은 곳으로 연달아 나가고, 한 발마다 사용 횟수를 1씩 써요. 유탄이 모자라면 피해요.</dd>
 <dt>점화가 약해요</dt><dd>두 스킬 퀄리티 20%, 석궁 물리와 화염 피해를 봐요. 장비에 붙는 화염 관통은 점화에 도움이 안 되니 사지 마세요.</dd></dl>
 </div></div></section>
 <section class="band" id="quest"><div class="in">
@@ -212,6 +211,7 @@ const OLDST=[
  {b:'육성',s:'1~3막',t:'얼리고 깨면서 3막까지',l:['영구 결빙 볼트로 얼리고, 파편 탄환으로 깨뜨려요.','소이 사격은 아직 주력이 아니에요. 기름 유탄이 있어야 제 힘이 나와요.','4번까지 다 찍고 포인트가 남으면 <b>전환 단계의 5, 9, 10, 11번</b>을 먼저 찍어요. 얼리는 스킬 피해도 같이 올라요.','능력치 칸은 지도 색대로 찍어요. 빨강은 힘, 초록은 민첩이에요. 석궁과 스킬 젬이 힘과 민첩을 똑같이 요구해서 힘만 찍으면 나중에 못 껴요.','지능은 7로 시작해요. 파란 보조 젬은 하나 낄 때마다 지능 요구치가 5씩 오르니, 모자라면 반지나 목걸이로 채워요.']},
  {b:'전환',s:'4막~맵 시작',t:'세 가지가 모이면 갈아타기',l:['기름 유탄 젬이 있어요 (레벨 31부터).','소이 사격과 기름 유탄에 보조 젬을 3개씩 끼웠어요.','석궁 DPS가 300~400쯤 돼요. 레벨 54 석궁이면 1엑잘로도 300이 넘어요 (12월 27일 기준).','보통 4~5막이나 맵 시작 때 바꿔요. 30레벨 중반에 바꾸는 사람도 있지만, 유탄이 자주 비어서 답답할 수 있어요.','바꾸면서 무기 세트를 꼭 나눠요: 소이 사격은 1, 기름 유탄은 2. 방법은 아래 스킬 목록 끝에 있어요.']},
  {b:'맵핑',s:'엔드게임',t:'점화를 끝까지 키우기',l:['두 주력 스킬의 보조 젬을 5개까지 채워요.','두 스킬 퀄리티를 20%로 맞춰요.','생명력 2,000과 원소 저항 75%를 먼저 맞추고, 그다음 석궁을 바꿔요.']}];
+for(const s of OLDST)s.l=s.l.map(x=>x.replace('능력치 칸은 지도 색대로 찍어요. 빨강은 힘, 초록은 민첩이에요.','능력치 칸은 지도에 적힌 글자대로 찍어요. <b>민</b>은 민첩이에요.').replace('파란 보조 젬은','지능(지) 보조 젬은'));
 const P={key:'gem',stage:1,done:[1,2,3,4],w1:'무기 세트 1 (소이 사격)',w2:'무기 세트 2 (기름 유탄)',
 o:'번호 순서대로 찍으면 길이 안 끊기고, 앞에서 찍은 건 끝까지 그대로 써요. 누르면 지도에서 자리를 보여 주고, "찍었어요"를 체크하면 지도에서 흐려져요.',
 ST:[Object.assign(OLDST[0],{lv:'27포인트로 다 찍어요.'}),Object.assign(OLDST[1],{lv:'앞 단계까지 합쳐서 71포인트로 다 찍어요.'}),
@@ -234,7 +234,10 @@ G:[{"s": 0, "t": 44605, "n": "무정", "e": "투사체 피해 15% 증가, 2미�
 <script>
 {
 const $=i=>document.getElementById(i),W=['공통','무기 세트 1','무기 세트 2'],WS=['공통','세트 1','세트 2'],AT=['힘','민첩','지능'];
-const COL=['#eef1f5','#f0bd55','#b99af5'],DIM=['#79818c','#8d7643','#74639c'],AC=['#d9503f','#2f9a5a','#4a7fe0'],MC='#20242a';
+const COL=['#eef1f5','#ffce63','#ab86ff'],DIM=['#79818c','#94793a','#6d58a3'],MC='#20242a',AL=['힘','민','지'],AF=['#ffd3c4','#9deebb','#1d4fb8'],AI=['#16181b','#101a14','#fff'];
+// 능력치 칸: 힘은 네모, 민첩은 마름모, 지능은 동그라미. 글자를 꼭 같이 넣는다
+const at=(a,x,y,r,o=1)=>{const s=`fill="${AF[a]}" stroke="${a===2?'#fff':MC}" stroke-width="${r*.16}"`,q=r*1.36;return `<g opacity="${o}">${a===0?`<rect x="${x-r*.94}" y="${y-r*.94}" width="${r*1.88}" height="${r*1.88}" rx="${r*.14}" ${s}/>`:a===1?`<path d="M${x} ${y-q}L${x+q} ${y}L${x} ${y+q}L${x-q} ${y}Z" stroke-linejoin="round" ${s}/>`:`<circle cx="${x}" cy="${y}" r="${r*1.04}" ${s}/>`}<text x="${x}" y="${y+r*.5}" text-anchor="middle" font-size="${r*1.42}" font-weight="700" fill="${AI[a]}">${AL[a]}</text></g>`};
+const ico=(h,w=22)=>`<svg class="ico" width="${w}" height="22" viewBox="${-w/2} -11 ${w} 22" aria-hidden="true">${h}</svg>`,atI=a=>ico(at(a,0,0,a===1?8:9.4));
 const nodes=D.nodes.map(([id,x,y,k,t])=>({id,x,y,k,n:D.T[t][0],e:D.T[t][1]})),by={};nodes.forEach(n=>by[n.id]=n);
 const S0={id:D.sid,x:D.start[0],y:D.start[1],k:'S',n:'시작',e:''};
 const E=D.edges.map(([a,b])=>[nodes[a],nodes[b]]).concat(D.se.map(i=>[S0,by[i]]));
@@ -258,20 +261,21 @@ function draw(){
  for(const [a,b] of E){const A=on(a.id),B=on(b.id);
   if((rs.has(a.id)&&(B||rs.has(b.id)))||(rs.has(b.id)&&A)){h+=`<path d="M${a.x} ${a.y}L${b.x} ${b.y}" stroke="#ff8f80" stroke-opacity=".8" stroke-width="${lw*.6}" stroke-dasharray="${5*sc} ${4*sc}"/>`;continue}
   if(!A||!B)continue;const x=wof(a.id)||0,y=wof(b.id)||0;if(x&&y&&x!==y)continue;
-  const d=(a===S0||isDone(a.id))&&(b===S0||isDone(b.id));h+=`<path d="M${a.x} ${a.y}L${b.x} ${b.y}" stroke="${(d?DIM:COL)[x||y]}" stroke-width="${lw}"/>`}
- const r=Math.max(50,4.4*sc),R=10.5*sc,F=14*sc,V=vis(),tg=new Set(V.map(g=>g.t));
+  const d=(a===S0||isDone(a.id))&&(b===S0||isDone(b.id));h+=`<path d="M${a.x} ${a.y}L${b.x} ${b.y}" stroke="${(d?DIM:COL)[x||y]}" stroke-width="${(x||y)===2?lw*1.7:lw}"/>`;if((x||y)===2)h+=`<path d="M${a.x} ${a.y}L${b.x} ${b.y}" stroke="${MC}" stroke-width="${lw*.62}"/>`}
+ const r=Math.max(50,4.4*sc),AR=Math.max(62,8.6*sc),R=10.5*sc,F=14*sc,V=vis(),tg=new Set(V.map(g=>g.t));
  for(const n of L){if(tg.has(n.id))continue;const w=wof(n.id),a=D.attr[n.id],d=isDone(n.id),c=(d?DIM:COL)[w];
-  h+=a!==undefined?`<circle cx="${n.x}" cy="${n.y}" r="${r}" fill="${AC[a]}" fill-opacity="${d?.55:1}" stroke="${c}" stroke-width="${1.7*sc}"/>`:`<circle cx="${n.x}" cy="${n.y}" r="${n.k?r*1.5:r}" fill="${c}" stroke="${MC}" stroke-width="${sc}"/>`}
+  h+=a!==undefined?at(a,n.x,n.y,AR,d?.72:1):w===2?`<circle cx="${n.x}" cy="${n.y}" r="${(n.k?r*1.5:r)*.9}" fill="${MC}" stroke="${c}" stroke-width="${2*sc}"/>`:`<circle cx="${n.x}" cy="${n.y}" r="${n.k?r*1.5:r}" fill="${c}" stroke="${MC}" stroke-width="${sc}"/>`}
  for(const n of rm){const q=5.5*sc,p=`M${n.x-q} ${n.y-q}l${2*q} ${2*q}m0 ${-2*q}l${-2*q} ${2*q}`;h+=`<path d="${p}" stroke="${MC}" stroke-width="${6.5*sc}" stroke-linecap="round"/><path d="${p}" stroke="#ff8f80" stroke-width="${3*sc}" stroke-linecap="round"/>`}
  h+=`<circle cx="${S0.x}" cy="${S0.y}" r="${R*.8}" fill="#fff"/>`;
- badge={};V.forEach(g=>badge[g.no]=[by[g.t].x,by[g.t].y]);const Q=Object.values(badge),D2=R*2.12;
+ badge={};V.forEach(g=>badge[g.no]=[by[g.t].x,by[g.t].y]);const Q=Object.values(badge),D2=R*2.12,AN=L.filter(n=>D.attr[n.id]!==undefined&&!tg.has(n.id)),D3=R+AR*1.12;
  for(let q=0;q<12;q++)for(let a=0;a<Q.length;a++)for(let b=a+1;b<Q.length;b++){const dx=Q[b][0]-Q[a][0],dy=Q[b][1]-Q[a][1],d=Math.hypot(dx,dy)||1;if(d<D2){const k=(D2-d)/2/d;Q[a][0]-=dx*k;Q[a][1]-=dy*k;Q[b][0]+=dx*k;Q[b][1]+=dy*k}}
- const ob=Q.concat([[S0.x,S0.y]]).map(n=>[n[0]-R,n[1]-R,n[0]+R,n[1]+R]),hit=b=>ob.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1]);
+ for(let q=0;q<6;q++)for(const p of Q)for(const n of AN){const dx=p[0]-n.x,dy=p[1]-n.y,d=Math.hypot(dx,dy)||1;if(d<D3){p[0]+=dx/d*(D3-d);p[1]+=dy/d*(D3-d)}}
+ const ob=Q.concat([[S0.x,S0.y]]).map(n=>[n[0]-R,n[1]-R,n[0]+R,n[1]+R]).concat(AN.map(n=>[n.x-AR,n.y-AR,n.x+AR,n.y+AR])),hit=b=>ob.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1]);
  const lab=(x,y,t,c)=>{const w=tw(t,F),e=R+4*sc;for(const [bx,by] of [[x+e,y-F*.6],[x-e-w,y-F*.6],[x-w/2,y-e-F*1.1],[x-w/2,y+e],[x+e*.6,y-e-F*.8],[x+e*.6,y+e*.7],[x-w-e*.6,y-e-F*.8],[x-w-e*.6,y+e*.7]]){
   const b=[bx,by,bx+w,by+F*1.2];if(b[0]<X0||b[2]>X1||hit(b))continue;ob.push(b);return`<text x="${bx}" y="${by+F*.98}" font-size="${F}" font-weight="${c?400:700}" fill="${c||'#fff'}" paint-order="stroke" stroke="${MC}" stroke-width="${4*sc}" stroke-linejoin="round">${t}</text>`}return''};
  h+=lab(S0.x,S0.y,'시작');
  for(const g of V.slice().sort((a,b)=>(b===sel)-(a===sel)||done.has(a.no)-done.has(b.no)||b.s-a.s))h+=lab(...badge[g.no],g.n.replace(/ \(.*/,''),done.has(g.no)&&g!==sel?'#aab1bb':'');
- for(const g of V){const n=badge[g.no],d=done.has(g.no);h+=`${g===sel?`<circle cx="${n[0]}" cy="${n[1]}" r="${R+5*sc}" fill="none" stroke="#fff" stroke-width="${3*sc}"/>`:''}<circle cx="${n[0]}" cy="${n[1]}" r="${R}" fill="${(d?DIM:COL)[gw(g)]}" stroke="${MC}" stroke-width="${1.6*sc}"/><text x="${n[0]}" y="${n[1]+4.8*sc}" text-anchor="middle" font-size="${13.5*sc}" font-weight="700" fill="${d?'#fff':'#16181b'}">${g.no}</text>`}
+ for(const g of V){const n=badge[g.no],d=done.has(g.no);h+=`${g===sel?`<circle cx="${n[0]}" cy="${n[1]}" r="${R+5*sc}" fill="none" stroke="#fff" stroke-width="${3*sc}"/>`:''}<circle cx="${n[0]}" cy="${n[1]}" r="${R}" fill="${(d?DIM:COL)[gw(g)]}" stroke="${MC}" stroke-width="${1.6*sc}"/><text x="${n[0]}" y="${n[1]+4.8*sc}" text-anchor="middle" font-size="${13.5*sc}" font-weight="700" fill="${d?'#fff':'#16181b'}">${g.no}</text>`;const w=gw(g);if(w){const X=n[0]+R*.82,Y=n[1]-R*.86,u=w===2?5.6*sc:4.4*sc;h+=`<rect x="${X-u}" y="${Y-6*sc}" width="${2*u}" height="${12*sc}" rx="${2*sc}" fill="#fff" stroke="${MC}" stroke-width="${1.2*sc}"/>${(w===2?[-1.9,1.9]:[0]).map(k=>`<path d="M${X+k*sc} ${Y-3.4*sc}v${6.8*sc}" stroke="#16181b" stroke-width="${1.9*sc}"/>`).join('')}`}}
  map.innerHTML=`<svg aria-hidden="true" style="margin:${Math.max(0,(map.clientHeight-BH/sc)/2)}px auto 0" width="${BW/sc}" height="${BH/sc}" viewBox="${X0} ${Y0} ${BW} ${BH}">${h}<circle id="hv" r="0" fill="none" stroke="#fff" stroke-width="${2*sc}"/></svg>`}
 const pt=(cx,cy)=>{const r=map.firstChild.getBoundingClientRect();return[X0+(cx-r.left)*sc,Y0+(cy-r.top)*sc]};
 const lim=s=>Math.min(Math.max(s,4),Math.max(BW/map.clientWidth,BH/map.clientHeight));
@@ -300,16 +304,17 @@ function lists(){const L=G.filter(g=>g.s===st);$('orderP').innerHTML=P.ST[st].o|
  $('lists').innerHTML=L.map(g=>{const w=gw(g),d=done.has(g.no);return `<li class="w${w}${d?' done':''}"><button data-k="${g.no}"><span class="no">${g.no}</span><span><b>${g.n}</b> ${w?`<span class="tag w${w}">${WS[w]}</span>`:''}<small>${g.e}</small><small>${cnt(g)}</small></span></button><label><input type="checkbox" id="c${g.no}" data-c="${g.no}"${d?' checked':''}>찍었어요</label></li>`}).join('');
  const b=P.ST[st].back;$('backS').hidden=!b;if(b)$('back').innerHTML=`<h2>${b.t}</h2><p>${b.p}</p><ol class="flow cols two" style="gap:0 34px">${b.l.map((x,i)=>`<li><span class="no">${i+1}</span><b>${x[0]}</b><p>${x[1]}</p></li>`).join('')}</ol>`}
 function gear(){const g=P.GEAR[st];$('gearB').innerHTML=`<h2>${g.t}</h2><p>${g.p}</p><ol class="rank">${g.r.map((x,i)=>`<li><b>${i+1}. ${x[0]}</b><span>${x[1]}</span></li>`).join('')}</ol><table class="stack"><thead><tr><th>부위</th><th>이런 옵션을 봐요</th><th>가격 기준</th></tr></thead><tbody>${g.rows.map(r=>`<tr><th scope="row">${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table>${g.f?`<p style="margin-top:14px;font-size:14px;color:var(--soft)">${g.f}</p>`:''}`}
-function skills(){$('sk').innerHTML=P.SK[st].map(k=>{const c=P.C[k];return `<div class="sk"><div><h3>${c[0]} ${c[2]?`<span class="tag w${c[2]}">${W[c[2]]}</span>`:''}</h3><span class="en">${c[1]}</span><p>${c[3]}</p></div><div>${c[4].length?`<ul class="sup">${c[4].map(n=>{const v=P.S[n];return `<li><i class="${v[0]}"></i><div><b>${n}</b> <span>${+v[1]?`등급 ${v[1]}, `:''}${v.slice(2)}</span></div></li>`}).join('')}</ul>`:'<p>보조 젬 없이 써도 돼요.</p>'}${c[5]?`<p>${c[5]}</p>`:''}</div></div>`}).join('')}
-function asc(){const A=D.asc,B={};A.nodes.forEach(n=>B[n[0]]=n);const X=A.nodes.map(n=>n[1]),Y=A.nodes.map(n=>n[2]),x0=Math.min(...X)-420,x1=Math.max(...X)+420,y0=Math.min(...Y)-190,y1=Math.max(...Y)+240,no={};A.order.forEach((o,k)=>o.forEach(i=>no[i]=k+1));
- let h='',tx='';for(const [a,b] of A.edges){const u=B[a],v=B[b],l=(no[a]||a===A.sid)&&(no[b]||b===A.sid);h+=`<path d="M${u[1]} ${u[2]}L${v[1]} ${v[2]}" stroke="${l?'#f0bd55':'#fff'}" stroke-opacity="${l?1:.22}" stroke-width="${l?22:13}"/>`}
- for(const n of A.nodes){const k=no[n[0]],big=n[3]==='N',r=n[3]==='S'?46:big?82:42;h+=`<g data-a="${n[0]}"><circle cx="${n[1]}" cy="${n[2]}" r="${r}" fill="${k?'#f0bd55':n[3]==='S'?'#fff':'#4a515c'}" stroke="${MC}" stroke-width="10"/>${k?`<text x="${n[1]}" y="${n[2]+(big?30:20)}" text-anchor="middle" font-size="${big?86:56}" font-weight="700" fill="#16181b">${k}</text>`:''}</g>`;if(big){const p=(A.lab||{})[n[0]]||'B',f=k?82:70,[x,y,t]=p==='L'?[n[1]-r-22,n[2]+26,'end']:p==='R'?[n[1]+r+22,n[2]+26,'start']:p==='T'?[n[1],n[2]-r-28,'middle']:[n[1],n[2]+r+86,'middle'];tx+=`<text x="${x}" y="${y}" text-anchor="${t}" font-size="${f}" font-weight="${k?700:400}" fill="${k?'#fff':'#aab1bb'}" paint-order="stroke" stroke="${MC}" stroke-width="18" stroke-linejoin="round" pointer-events="none">${n[4]}</text>`}}
+function skills(){$('sk').innerHTML=P.SK[st].map(k=>{const c=P.C[k];return `<div class="sk"><div><h3>${c[0]} ${c[2]?`<span class="tag w${c[2]}">${W[c[2]]}</span>`:''}</h3><span class="en">${c[1]}</span><p>${c[3]}</p></div><div>${c[4].length?`<ul class="sup">${c[4].map(n=>{const v=P.S[n];return `<li><i aria-label="${AT['sdn'.indexOf(v[0])]}">${atI('sdn'.indexOf(v[0]))}</i><div><b>${n}</b> <span>${+v[1]?`등급 ${v[1]}, `:''}${v.slice(2)}</span></div></li>`}).join('')}</ul>`:'<p>보조 젬 없이 써도 돼요.</p>'}${c[5]?`<p>${c[5]}</p>`:''}</div></div>`}).join('')}
+function asc(){const A=D.asc,B={};A.nodes.forEach(n=>B[n[0]]=n);const X=A.nodes.map(n=>n[1]),Y=A.nodes.map(n=>n[2]),x0=Math.min(...X)-420,x1=Math.max(...X)+420,y0=Math.min(...Y)-190,y1=Math.max(...Y)+240,no={};const last=(P.ASC4||[])[st];(last?[...A.order.slice(0,3),last.o]:A.order).forEach((o,k)=>o.forEach(i=>no[i]=k+1));if(last){const L=$('asc4');L.querySelector('b').textContent=last.t;L.querySelector('em').textContent=last.w;L.querySelector('p').innerHTML=last.p}
+ let h='',tx='';for(const [a,b] of A.edges){const u=B[a],v=B[b],l=(no[a]||a===A.sid)&&(no[b]||b===A.sid);h+=`<path d="M${u[1]} ${u[2]}L${v[1]} ${v[2]}" stroke="${l?'#ffce63':'#fff'}" stroke-opacity="${l?1:.22}" stroke-width="${l?22:13}"/>`}
+ for(const n of A.nodes){const k=no[n[0]],big=n[3]==='N',r=n[3]==='S'?46:big?82:42;h+=`<g data-a="${n[0]}"><circle cx="${n[1]}" cy="${n[2]}" r="${r}" fill="${k?'#ffce63':n[3]==='S'?'#fff':'#4a515c'}" stroke="${MC}" stroke-width="10"/>${k?`<text x="${n[1]}" y="${n[2]+(big?30:20)}" text-anchor="middle" font-size="${big?86:56}" font-weight="700" fill="#16181b">${k}</text>`:''}</g>`;if(big){const p=(A.lab||{})[n[0]]||'B',f=k?82:70,[x,y,t]=p==='L'?[n[1]-r-22,n[2]+26,'end']:p==='R'?[n[1]+r+22,n[2]+26,'start']:p==='T'?[n[1],n[2]-r-28,'middle']:[n[1],n[2]+r+86,'middle'];tx+=`<text x="${x}" y="${y}" text-anchor="${t}" font-size="${f}" font-weight="${k?700:400}" fill="${k?'#fff':'#aab1bb'}" paint-order="stroke" stroke="${MC}" stroke-width="18" stroke-linejoin="round" pointer-events="none">${n[4]}</text>`}}
  const m=$('ascM');m.innerHTML=`<svg viewBox="${x0} ${y0} ${x1-x0} ${y1-y0}" role="img" aria-label="전직 트리. 찍는 순서는 옆 목록에 있어요.">${h}${tx}</svg><div class="tip" id="tip2" hidden></div>`;
  const t2=$('tip2'),f=e=>{const g=e.target.closest('[data-a]');if(!g){t2.hidden=true;return}const n=B[g.dataset.a],k=no[n[0]];t2.className='tip '+n[3];t2.innerHTML=`<b>${n[4]}</b>${n[6]?`<span>스킬 획득: ${n[6]}</span>`:''}${n[5].split(/ · | \/ /).filter(Boolean).map(t=>`<span>${esc(t)}</span>`).join('')}<small>${n[3]==='S'?'여기서 시작해요':k?`${k}번째 전직에서 찍어요`:'이 빌드에서는 안 찍어요'}</small>`;t2.hidden=false;place(t2,m,e.clientX,e.clientY)};
- m.addEventListener('pointermove',f);m.addEventListener('click',f);m.addEventListener('pointerleave',()=>t2.hidden=true)}
+ m.onpointermove=f;m.onclick=f;m.onpointerleave=()=>t2.hidden=true}
+const KL=(w,d)=>{const c=(d?DIM:COL)[w];return ico(`<rect x="-24" y="-10" width="48" height="20" rx="4" fill="${MC}"/>`+(w===2?`<path d="M-20 -2.2h40M-20 2.2h40" stroke="${c}" stroke-width="2"/><circle r="4.6" fill="${MC}" stroke="${c}" stroke-width="2.4"/><path d="M12 -8.6v5M15.6 -8.6v5" stroke="#fff" stroke-width="1.8"/>`:`<path d="M-20 0h40" stroke="${c}" stroke-width="3"/><circle r="5" fill="${c}"/>${w?'<path d="M14 -8.6v5" stroke="#fff" stroke-width="1.8"/>':''}`),48)};
 function show(i){st=i;put(P.key+'-stage2',i);sel=null;tip.hidden=true;hover=null;document.querySelectorAll('#stages button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
- $('key').innerHTML=`<span><i style="background:${DIM[0]}"></i>이미 찍은 곳</span><span><i style="background:${COL[0]}"></i>공통</span>${count()[1]||count()[2]?`<span><i style="background:${COL[1]}"></i>${P.w1}</span><span><i style="background:${COL[2]}"></i>${P.w2}</span>`:''}${AT.map((t,k)=>Object.keys(D.alloc[st]).some(i=>D.attr[i]===k)?`<span><i style="background:${AC[k]}"></i>${t} 칸</span>`:'').join('')}${gone().length?'<span style="color:var(--str)">✕ 되돌릴 곳</span>':''}`;
- side();lists();gear();skills();fit()}
+ $('key').innerHTML=`${AT.map((t,k)=>Object.keys(D.alloc[st]).some(i=>D.attr[i]===k)?`<span>${atI(k)}${t} 칸</span>`:'').join('')}<span>${KL(0)}공통</span>${count()[1]||count()[2]?`<span>${KL(1)}${P.w1}</span><span>${KL(2)}${P.w2}</span>`:''}<span>${KL(0,1)}이미 찍은 곳 (흐리게)</span>${gone().length?'<span style="color:var(--str)">✕ 되돌릴 곳</span>':''}`;
+ side();lists();gear();skills();asc();fit()}
 const jump=no=>{const g=G[no-1];sel=g;const n=by[g.t];go(n.x,n.y,Math.min(sc,11));$('mapS').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
 $('stages').innerHTML=P.ST.map((s,i)=>`<button id="stage${i}" data-s="${i}">${s.b}<span>${s.s}</span></button>`).join('');
 $('stages').onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.s)};
@@ -325,7 +330,7 @@ map.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!(dn&&moved))
 map.addEventListener('pointerleave',()=>{tip.hidden=true;hover=null;$('hv')?.setAttribute('r',0)});
 map.addEventListener('scroll',()=>{if(!matchMedia('(hover:hover)').matches){tip.hidden=true;hover=null}});
 map.addEventListener('click',e=>{if(moved)return;const f=find(e.clientX,e.clientY);sel=f&&f.g||null;const l=map.scrollLeft,t=map.scrollTop;draw();map.scrollLeft=l;map.scrollTop=t;hover=null;over(e.clientX,e.clientY)});
-asc();show(st);
+show(st);
 let w0=map.offsetWidth;const ro=new ResizeObserver(()=>{if(Math.abs(map.offsetWidth-w0)>8){w0=map.offsetWidth;fit()}});ro.observe(map);
 }
 </script>
