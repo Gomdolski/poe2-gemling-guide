@@ -94,6 +94,9 @@ footer{font-size:14px;color:var(--soft)}footer p{max-width:88ch}footer p+p{margi
 .sl button{display:flex;gap:11px;align-items:center;text-align:left;background:none;border:0;padding:7px 0;min-height:44px}.sl button:hover b{color:var(--acc)}.sl small{display:block;font-size:14px;color:var(--soft);line-height:1.4}
 .s1 .sl .no{background:var(--s1);color:#16181b}.s2 .sl .no{background:var(--s2);color:#16181b}
 .com{margin-top:22px;padding:14px 18px;border:2px dashed var(--line);border-radius:10px;display:grid;gap:4px 18px;font-size:15px}@media(min-width:760px){.com{grid-template-columns:max-content minmax(0,1fr)}}
+.next{border:3px solid var(--ink);border-radius:10px 10px 0 0}.next small:first-child{color:var(--ink);font-weight:700}.next b{font-size:18px}
+.nxd{border:3px solid var(--ink);border-top:0;border-radius:0 0 10px 10px;padding:10px 14px 14px;font-size:15px}.nxd p{margin:0 0 5px;max-width:none}.ok{margin-top:6px;width:100%;min-height:44px;border:0;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:700}
+.nx{pointer-events:none}@keyframes pulse{50%{opacity:.15}}@media(prefers-reduced-motion:no-preference){.pulse{animation:pulse 1.6s ease-in-out infinite}}
 </style>
 </head>
 <body>
@@ -110,7 +113,7 @@ footer{font-size:14px;color:var(--soft)}footer p{max-width:88ch}footer p+p{margi
 <div class="mapbox">
 <div class="map" id="map" tabindex="0" role="group" aria-label="패시브 트리 지도. 같은 내용이 아래 찍는 순서 목록에 있어요."></div>
 <div class="tip" id="tip" hidden></div>
-<div class="zoom"><button id="zout" aria-label="축소">−</button><button id="zin" aria-label="확대">+</button><button id="zfit">전체</button></div>
+<div class="zoom"><button id="znx">다음 칸</button><button id="zout" aria-label="축소">−</button><button id="zin" aria-label="확대">+</button><button id="zfit">전체</button></div>
 </div>
 <div class="key" id="key"></div>
 <p style="margin-top:6px;font-size:14px;color:var(--soft)">칸에 마우스를 올리면 이름과 효과가 나와요. 휴대폰은 눌러 보세요. 휠이나 + − 로 확대하고, 끌어서 옮겨요.</p>
@@ -269,7 +272,7 @@ const OLDST=[
  {b:'전환',s:'4막~맵 시작',t:'세 가지가 모이면 갈아타기',l:['기름 유탄 젬이 있어요 (레벨 31부터).','소이 사격과 기름 유탄에 보조 젬을 3개씩 끼웠어요.','석궁 DPS가 300~400쯤 돼요. 레벨 54 석궁이면 1엑잘로도 300이 넘어요 (12월 27일 기준).','보통 4~5막이나 맵 시작 때 바꿔요. 30레벨 중반에 바꾸는 사람도 있지만, 유탄이 자주 비어서 답답할 수 있어요.','바꾸면서 무기 세트를 꼭 나눠요: 소이 사격은 세트 I, 기름 유탄은 세트 II. 방법은 아래 <a href="#sets">무기 1번과 2번에 찍을 것</a>에 있어요.']},
  {b:'맵핑',s:'엔드게임',t:'점화를 끝까지 키우기',l:['두 주력 스킬의 보조 젬을 5개까지 채워요.','두 스킬 퀄리티를 20%로 맞춰요.','생명력 2,000과 원소 저항 75%를 먼저 맞추고, 그다음 석궁을 바꿔요.']}];
 for(const s of OLDST)s.l=s.l.map(x=>x.replace('능력치 칸은 지도 색대로 찍어요. 빨강은 힘, 초록은 민첩이에요.','능력치 칸은 지도에 적힌 글자대로 찍어요. <b>민</b>은 민첩이에요.').replace('파란 보조 젬은','지능(지) 보조 젬은'));
-const P={key:'gem',stage:1,done:[1,2,3,4],w1:'무기 세트 I (소이 사격)',w2:'무기 세트 II (기름 유탄)',
+const P={key:'gem',stage:1,done:[1,2,3,4,5,6,7,8],have:[14997,47856,32561,51825,9164,31626],w1:'무기 세트 I (소이 사격)',w2:'무기 세트 II (기름 유탄)',
 SET:{r:['소이 사격 쪽','기름 유탄 쪽'],d:['소이 사격을 쏠 때 켜져요.','기름 유탄을 던질 때 켜져요.'],
  w:Array(4).fill(['석궁','세트 I과 같은 석궁']),h:Array(4).fill('석궁은 하나만 껴요. 장비 창 무기 칸 위의 세트 표시(I)를 오른쪽 클릭하면 같은 석궁을 두 세트에서 같이 써요.'),
  n:['석궁은 하나만 끼고 두 공격 스킬 다 <b>I만</b> 체크해도 돼요. 세트별 패시브가 없어서 손해가 없어요.','<b>지금 캐릭터(12월 28일 밤, 레벨 43):</b> 찍은 칸이 전부 공통이에요. <b>12번부터는 꼭 세트를 고르고</b> 찍어요. 12, 13번 4칸을 세트 I에 찍으면, 같은 포인트로 14번도 세트 II에 4칸까지 찍혀요.','','']},
@@ -307,10 +310,14 @@ const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},put=(k,v
 let st=P.stage,sc=16,sel=null,badge={},hover=null;
 {const v=get(P.key+'-stage2');if(v!==null&&P.ST[+v])st=+v}
 let done=new Set(P.done);{const v=get(P.key+'-done');if(v!==null)done=new Set(v.split(',').filter(Boolean).map(Number))}
+// 안내서의 '이미 찍은 번호'가 바뀌면, 예전에 저장된 체크에 한 번만 더한다
+if(get(P.key+'-seed')!==P.done.join()){P.done.forEach(k=>done.add(k));put(P.key+'-seed',P.done.join());if(get(P.key+'-done')!==null)put(P.key+'-done',[...done].join())}
+const HV=new Set(P.have||[]);
 const wof=i=>D.alloc[st][i],on=i=>i===D.sid||wof(i)!==undefined;
 const gone=()=>st?Object.keys(D.alloc[st-1]).map(Number).filter(i=>D.alloc[st][i]===undefined):[];
 const vis=()=>G.filter(g=>g.s<=st&&on(g.t)),gw=g=>wof(g.t)??g.ids.map(wof).find(v=>v!==undefined)??0;
-const isDone=i=>!own[i]||done.has(own[i].no);
+const isDone=i=>!own[i]||done.has(own[i].no)||HV.has(i);
+const todo=()=>G.filter(g=>g.s<=st&&on(g.t)&&!done.has(g.no)),left=g=>g.ids.filter(i=>on(i)&&!HV.has(i));
 const tw=(t,f)=>[...t].reduce((a,c)=>a+(c===' '?.3:.96),0)*f;
 const bgE=`<path d="${E.map(([a,b])=>`M${a.x} ${a.y}L${b.x} ${b.y}`).join('')}" stroke="#fff" stroke-opacity=".13" fill="none" stroke-width="`;
 const dot=(L,w,o)=>`<path d="${L.map(n=>`M${n.x} ${n.y}h.1`).join('')}" stroke="#fff" stroke-opacity="${o}" stroke-linecap="round" stroke-width="${w}"/>`;
@@ -318,6 +325,9 @@ const bgN=dot(nodes.filter(n=>!n.k),84,.2)+dot(nodes.filter(n=>n.k==='N'),150,.2
 function draw(){
  const L=nodes.filter(n=>on(n.id)),rm=gone().map(i=>by[i]),rs=new Set(rm.map(n=>n.id)),lw=Math.max(34,2.8*sc);
  let h=bgE+Math.max(14,sc)+'"/>'+bgN;
+ const nx=todo()[0],NL=new Set(nx?left(nx):[]),NE=E.filter(([a,b])=>on(a.id)&&on(b.id)&&(NL.has(a.id)||NL.has(b.id))&&[a,b].every(n=>NL.has(n.id)||n===S0||isDone(n.id))&&!((wof(a.id)||0)&&(wof(b.id)||0)&&wof(a.id)!==wof(b.id)));
+ const tube=(c,k)=>{h+=NE.map(([a,b])=>`<path d="M${a.x} ${a.y}L${b.x} ${b.y}" stroke="${c}" stroke-width="${k*sc}" stroke-linecap="round"/>`).join('')+[...NL].map(i=>`<circle cx="${by[i].x}" cy="${by[i].y}" r="${(D.attr[i]!==undefined?Math.max(62,8.6*sc)*1.3:Math.max(50,4.4*sc)*(by[i].k?1.5:1))+(k-9)*sc*.5}" fill="${c}"/>`).join('')};
+ if(nx){tube('#fff',17);tube(MC,11)}
  for(const [a,b] of E){const A=on(a.id),B=on(b.id);
   if((rs.has(a.id)&&(B||rs.has(b.id)))||(rs.has(b.id)&&A)){h+=`<path d="M${a.x} ${a.y}L${b.x} ${b.y}" stroke="#ff8f80" stroke-opacity=".8" stroke-width="${lw*.6}" stroke-dasharray="${5*sc} ${4*sc}"/>`;continue}
   if(!A||!B)continue;const x=wof(a.id)||0,y=wof(b.id)||0;if(x&&y&&x!==y)continue;
@@ -333,17 +343,20 @@ function draw(){
  const ob=Q.concat([[S0.x,S0.y]]).map(n=>[n[0]-R,n[1]-R,n[0]+R,n[1]+R]).concat(AN.map(n=>[n.x-AR,n.y-AR,n.x+AR,n.y+AR])),hit=b=>ob.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1]);
  const lab=(x,y,t,c)=>{const w=tw(t,F),e=R+4*sc;for(const [bx,by] of [[x+e,y-F*.6],[x-e-w,y-F*.6],[x-w/2,y-e-F*1.1],[x-w/2,y+e],[x+e*.6,y-e-F*.8],[x+e*.6,y+e*.7],[x-w-e*.6,y-e-F*.8],[x-w-e*.6,y+e*.7]]){
   const b=[bx,by,bx+w,by+F*1.2];if(b[0]<X0||b[2]>X1||hit(b))continue;ob.push(b);return`<text x="${bx}" y="${by+F*.98}" font-size="${F}" font-weight="${c?400:700}" fill="${c||'#fff'}" paint-order="stroke" stroke="${MC}" stroke-width="${4*sc}" stroke-linejoin="round">${t}</text>`}return''};
+ let flag='';if(nx){const [x,y]=badge[nx.no],f=16*sc,t='다음: '+nx.n.replace(/ \(.*/,''),w=tw(t,f)+20*sc,H=30*sc,e=R*1.25+13*sc,c=[[x-w/2,y-e-H,`M${x-9*sc} ${y-e-sc}h${18*sc}L${x} ${y-R*1.3}Z`],[x-w/2,y+e,`M${x-9*sc} ${y+e+sc}h${18*sc}L${x} ${y+R*1.3}Z`],[x+e,y-H/2,`M${x+e+sc} ${y-9*sc}v${18*sc}L${x+R*1.3} ${y}Z`],[x-e-w,y-H/2,`M${x-e-sc} ${y-9*sc}v${18*sc}L${x-R*1.3} ${y}Z`]]
+  .map(([a,b,p],k)=>{const B=[a,b,a+w,b+H];return{B,p,v:ob.filter(o=>B[0]<o[2]&&B[2]>o[0]&&B[1]<o[3]&&B[3]>o[1]).length+(B[0]<X0||B[2]>X1||B[1]<Y0||B[3]>Y1?99:0)+k*.1}}).sort((a,b)=>a.v-b.v)[0];ob.push(c.B);
+  flag=`<g class="nx"><path d="${c.p}" fill="#fff"/><rect x="${c.B[0]}" y="${c.B[1]}" width="${w}" height="${H}" rx="${6*sc}" fill="#fff" stroke="${MC}" stroke-width="${2*sc}"/><path d="${c.p}" fill="#fff"/><text x="${c.B[0]+w/2}" y="${c.B[1]+H*.69}" text-anchor="middle" font-size="${f}" font-weight="700" fill="#16181b">${t}</text></g>`}
  h+=lab(S0.x,S0.y,'시작');
- for(const g of V.slice().sort((a,b)=>(b===sel)-(a===sel)||done.has(a.no)-done.has(b.no)||b.s-a.s))h+=lab(...badge[g.no],g.n.replace(/ \(.*/,''),done.has(g.no)&&g!==sel?'#aab1bb':'');
- for(const g of V){const n=badge[g.no],d=done.has(g.no);h+=`${g===sel?`<circle cx="${n[0]}" cy="${n[1]}" r="${R+5*sc}" fill="none" stroke="#fff" stroke-width="${3*sc}"/>`:''}<circle cx="${n[0]}" cy="${n[1]}" r="${R}" fill="${(d?DIM:COL)[gw(g)]}" stroke="${MC}" stroke-width="${1.6*sc}"/><text x="${n[0]}" y="${n[1]+4.8*sc}" text-anchor="middle" font-size="${13.5*sc}" font-weight="700" fill="${d?'#fff':'#16181b'}">${g.no}</text>`;const w=gw(g);if(w){const X=n[0]+R*.82,Y=n[1]-R*.86,u=w===2?5.6*sc:4.4*sc;h+=`<rect x="${X-u}" y="${Y-6*sc}" width="${2*u}" height="${12*sc}" rx="${2*sc}" fill="#fff" stroke="${MC}" stroke-width="${1.2*sc}"/>${(w===2?[-1.9,1.9]:[0]).map(k=>`<path d="M${X+k*sc} ${Y-3.4*sc}v${6.8*sc}" stroke="#16181b" stroke-width="${1.9*sc}"/>`).join('')}`}}
- map.innerHTML=`<svg aria-hidden="true" style="margin:${Math.max(0,(map.clientHeight-BH/sc)/2)}px auto 0" width="${BW/sc}" height="${BH/sc}" viewBox="${X0} ${Y0} ${BW} ${BH}">${h}<circle id="hv" r="0" fill="none" stroke="#fff" stroke-width="${2*sc}"/></svg>`}
+ for(const g of V.slice().sort((a,b)=>(b===sel)-(a===sel)||done.has(a.no)-done.has(b.no)||b.s-a.s))if(g!==nx)h+=lab(...badge[g.no],g.n.replace(/ \(.*/,''),done.has(g.no)&&g!==sel?'#aab1bb':'');
+ for(const g of V){const n=badge[g.no],d=done.has(g.no);h+=`${g===nx?`<circle class="pulse" cx="${n[0]}" cy="${n[1]}" r="${R*1.62}" fill="none" stroke="#fff" stroke-width="${3*sc}"/><circle cx="${n[0]}" cy="${n[1]}" r="${R*1.3}" fill="${MC}" stroke="#fff" stroke-width="${4*sc}"/>`:g===sel?`<circle cx="${n[0]}" cy="${n[1]}" r="${R+5*sc}" fill="none" stroke="#fff" stroke-width="${3*sc}"/>`:''}<circle cx="${n[0]}" cy="${n[1]}" r="${R}" fill="${(d?DIM:COL)[gw(g)]}" stroke="${MC}" stroke-width="${1.6*sc}"/><text x="${n[0]}" y="${n[1]+4.8*sc}" text-anchor="middle" font-size="${13.5*sc}" font-weight="700" fill="${d?'#fff':'#16181b'}">${g.no}</text>`;const w=gw(g);if(w){const X=n[0]+R*.82,Y=n[1]-R*.86,u=w===2?5.6*sc:4.4*sc;h+=`<rect x="${X-u}" y="${Y-6*sc}" width="${2*u}" height="${12*sc}" rx="${2*sc}" fill="#fff" stroke="${MC}" stroke-width="${1.2*sc}"/>${(w===2?[-1.9,1.9]:[0]).map(k=>`<path d="M${X+k*sc} ${Y-3.4*sc}v${6.8*sc}" stroke="#16181b" stroke-width="${1.9*sc}"/>`).join('')}`}}
+ map.innerHTML=`<svg aria-hidden="true" style="margin:${Math.max(0,(map.clientHeight-BH/sc)/2)}px auto 0" width="${BW/sc}" height="${BH/sc}" viewBox="${X0} ${Y0} ${BW} ${BH}">${h}${flag}<circle id="hv" r="0" fill="none" stroke="#fff" stroke-width="${2*sc}"/></svg>`}
 const pt=(cx,cy)=>{const r=map.firstChild.getBoundingClientRect();return[X0+(cx-r.left)*sc,Y0+(cy-r.top)*sc]};
 const lim=s=>Math.min(Math.max(s,4),Math.max(BW/map.clientWidth,BH/map.clientHeight));
 function zoomAt(cx,cy,s){const [x,y]=pt(cx,cy);sc=lim(s);draw();const r=map.firstChild.getBoundingClientRect();map.scrollLeft+=r.left+(x-X0)/sc-cx;map.scrollTop+=r.top+(y-Y0)/sc-cy}
 const zoomMid=k=>{const r=map.getBoundingClientRect();zoomAt(r.left+r.width/2,r.top+r.height/2,sc*k)};
 function go(x,y,s){sc=lim(s);draw();map.scrollLeft=(x-X0)/sc-map.clientWidth/2;map.scrollTop=(y-Y0)/sc-map.clientHeight/2}
-function fit(){const V=vis(),Q=V.flatMap(g=>g.ids.filter(on).map(i=>by[i])).concat([S0]),X=Q.map(p=>p.x),Y=Q.map(p=>p.y),a=Math.min(...X),b=Math.max(...X),c=Math.min(...Y),d=Math.max(...Y),wide=map.clientWidth>520;
- go((a+b)/2+(wide?40*16:0),(c+d)/2,Math.min(wide?30:19,Math.max((b-a)/(map.clientWidth-170),(d-c)/(map.clientHeight-70))))}
+function fit(){const V=vis(),Q=V.flatMap(g=>g.ids.filter(on).map(i=>by[i])).concat([S0]),X=Q.map(p=>p.x),Y=Q.map(p=>p.y),a=Math.min(...X),b=Math.max(...X),c=Math.min(...Y),d=Math.max(...Y),wide=map.clientWidth>520,nx=!wide&&todo()[0],p=nx&&by[nx.t];
+ go(p?p.x:(a+b)/2+(wide?40*16:0),p?p.y:(c+d)/2,Math.min(wide?30:19,Math.max((b-a)/(map.clientWidth-170),(d-c)/(map.clientHeight-70))))}
 function find(cx,cy){const [x,y]=pt(cx,cy);for(const g of vis()){const n=badge[g.no];if(Math.hypot(n[0]-x,n[1]-y)<11*sc)return{n:by[g.t],g,x:n[0],y:n[1]}}
  let m=null,q=1e9;for(const n of nodes){const a=on(n.id),d=Math.hypot(n.x-x,n.y-y)-(n.k?45:0)-(a?3*sc:0);if(d<q&&d<Math.max(75,8*sc)){q=d;m=n}}return m&&{n:m,g:on(m.id)?own[m.id]:null,x:m.x,y:m.y}}
 const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
@@ -356,9 +369,9 @@ function over(cx,cy){const f=find(cx,cy),hv=$('hv');map.classList.toggle('hit',!
  if(hover!==f.n){hover=f.n;tip.innerHTML=tipHtml(f.n);tip.className='tip '+f.n.k}tip.hidden=false;hv.setAttribute('cx',f.x);hv.setAttribute('cy',f.y);hv.setAttribute('r',badge[f.g?.no]&&f.g.t===f.n.id?13*sc:(f.n.k?8.5:7)*sc);place(tip,map.parentNode,cx,cy);return f}
 const cnt=g=>{const I=g.ids.filter(on),a=AT.map((t,k)=>[t,I.filter(i=>D.attr[i]===k).length]).filter(v=>v[1]);return `${I.length}포인트`+(a.length?` (능력치 칸: ${a.map(v=>v.join(' ')).join(', ')})`:'')};
 const count=()=>[0,1,2].map(w=>Object.values(D.alloc[st]).filter(v=>v===w).length);
-function side(){const s=P.ST[st],c=count(),t=c[0]+Math.max(c[1],c[2]),n=G.find(g=>g.s<=st&&on(g.t)&&!done.has(g.no));
+function side(){const s=P.ST[st],c=count(),t=c[0]+Math.max(c[1],c[2]),T=todo(),n=T[0],LF=n?left(n):[],q={};LF.forEach(i=>{const a=D.attr[i],t=a!==undefined?`능력치(${AT[a]})`:by[i].n;q[t]=(q[t]||0)+1});$('znx').hidden=!n;
  $('todoT').textContent=s.t;$('todo').innerHTML=s.l.map(x=>`<li>${x}</li>`).join('');
- $('next').innerHTML=n?`<button class="next w${gw(n)}" data-k="${n.no}"><span class="no">${n.no}</span><span><small>다음에 찍을 번호</small><b>${n.n}</b> <span class="tag w${gw(n)}">${WS[gw(n)]}</span><small>${n.e}</small></span></button>${done.size>P.done.length?'':'<p style="margin-top:8px;font-size:14px;color:var(--soft)">이미 찍은 번호를 아래 <a href="#order">찍는 순서</a>에서 체크하면, 여기에 다음 번호가 나와요.</p>'}`:'<p style="margin-top:14px"><b>이 단계는 다 찍었어요.</b> 위에서 다음 단계를 누르세요.</p>';
+ $('next').innerHTML=n?`<button class="next w${gw(n)}" data-k="${n.no}"><span class="no">${n.no}</span><span><small>다음에 찍을 것</small><b>${n.n}</b> <span class="tag w${gw(n)}">${WS[gw(n)]}</span><small>${n.e}</small></span></button><div class="nxd"><p><b>${LF.length<n.ids.filter(on).length?'남은 ':''}${LF.length}칸:</b> ${Object.entries(q).map(([t,k])=>t+(k>1?` ${k}칸`:'')).join(', ')}</p><p>${gw(n)?`패시브 창에서 <b>${'I'.repeat(gw(n))}</b>을 먼저 고르고 찍어요.`:'세트는 안 고르고 그냥 찍어요.'}</p>${T[1]?`<p>그다음은 ${T.slice(1,3).map(g=>`${g.no}번 ${g.n} (${WS[gw(g)]})`).join(', ')}</p>`:''}<button class="ok" data-ok="${n.no}">${n.no}번 찍었어요</button></div>${done.size>P.done.length?'':'<p style="margin-top:8px;font-size:14px;color:var(--soft)">이미 찍은 번호를 아래 <a href="#order">찍는 순서</a>에서 체크하면, 여기에 다음 번호가 나와요.</p>'}`:'<p style="margin-top:14px"><b>이 단계는 다 찍었어요.</b> 위에서 다음 단계를 누르세요.</p>';
  $('pts').innerHTML=W.map((n,w)=>`<div><span>${n}</span><u><s style="width:${c[w]/(w?24:103)*100}%;background:${['var(--soft)','var(--s1)','var(--s2)'][w]}"></s></u><span>${c[w]}${w?' / 24':''}개</span></div>`).join('')+`<p>${s.lv||`다 찍으면 ${t}포인트, 레벨 ${t-23}이에요.`} 세트 I과 II는 포인트 하나로 하나씩 같이 찍혀서, 둘 중 많은 쪽만 세요.</p>`}
 function lists(){const L=G.filter(g=>g.s===st);$('orderP').innerHTML=P.ST[st].o||P.o;
  $('lists').innerHTML=L.map(g=>{const w=gw(g),d=done.has(g.no);return `<li class="w${w}${d?' done':''}"><button data-k="${g.no}"><span class="no">${g.no}</span><span><b>${g.n}</b> <span class="tag w${w}">${WS[w]}</span><small>${g.e}</small><small>${cnt(g)}</small></span></button><label><input type="checkbox" id="c${g.no}" data-c="${g.no}"${d?' checked':''}>찍었어요</label></li>`}).join('');
@@ -387,11 +400,13 @@ const KL=(w,d)=>{const c=(d?DIM:COL)[w];return ico(`<rect x="-24" y="-10" width=
 function show(i){st=i;put(P.key+'-stage2',i);sel=null;tip.hidden=true;hover=null;document.querySelectorAll('#stages button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
  $('key').innerHTML=`${AT.map((t,k)=>Object.keys(D.alloc[st]).some(i=>D.attr[i]===k)?`<span>${atI(k)}${t} 칸</span>`:'').join('')}<span>${KL(0)}공통</span>${count()[1]||count()[2]?`<span>${KL(1)}${P.w1}</span><span>${KL(2)}${P.w2}</span>`:''}<span>${KL(0,1)}이미 찍은 곳 (흐리게)</span>${gone().length?'<span style="color:var(--str)">✕ 되돌릴 곳</span>':''}`;
  side();lists();sets();gear();skills();asc();fit()}
-const jump=no=>{const g=G[no-1];sel=g;const n=by[g.t];go(n.x,n.y,Math.min(sc,11));$('mapS').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+const jump=(no,z=11)=>{const g=G[no-1];sel=g;const n=by[g.t];go(n.x,n.y,Math.min(sc,z));$('mapS').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
 $('stages').innerHTML=P.ST.map((s,i)=>`<button id="stage${i}" data-s="${i}">${s.b}<span>${s.s}</span></button>`).join('');
 $('stages').onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.s)};
-$('lists').onclick=$('next').onclick=$('setB').onclick=e=>{const b=e.target.closest('[data-k]');if(b)jump(+b.dataset.k)};
-$('lists').onchange=e=>{const k=+e.target.dataset.c;if(!k)return;e.target.checked?done.add(k):done.delete(k);put(P.key+'-done',[...done].join());e.target.closest('li').classList.toggle('done',e.target.checked);const l=map.scrollLeft,t=map.scrollTop;draw();map.scrollLeft=l;map.scrollTop=t;side()};
+const mark=(k,v)=>{v?done.add(k):done.delete(k);put(P.key+'-done',[...done].join());const c=$('c'+k);if(c){c.checked=v;c.closest('li').classList.toggle('done',v)}const l=map.scrollLeft,t=map.scrollTop;draw();map.scrollLeft=l;map.scrollTop=t;side()};
+$('znx').onclick=()=>{const n=todo()[0];if(n)jump(n.no,4.6)};
+$('lists').onclick=$('next').onclick=$('setB').onclick=e=>{const o=e.target.closest('[data-ok]');if(o){mark(+o.dataset.ok,true);return}const b=e.target.closest('[data-k]');if(b)jump(+b.dataset.k)};
+$('lists').onchange=e=>{const k=+e.target.dataset.c;if(k)mark(k,e.target.checked)};
 $('zin').onclick=()=>zoomMid(1/1.45);$('zout').onclick=()=>zoomMid(1.45);$('zfit').onclick=()=>{sel=null;fit()};
 map.addEventListener('wheel',e=>{const s=sc*(e.deltaY>0?1.22:1/1.22),n=lim(s);if(Math.abs(n-sc)<.01)return;e.preventDefault();zoomAt(e.clientX,e.clientY,n);over(e.clientX,e.clientY)},{passive:false});
 let moved=0,dn=null;
