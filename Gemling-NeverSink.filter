@@ -1002,6 +1002,19 @@ Show # OURS mine weapon high
 	PlayEffect White
 	MinimapIcon 0 White Moon
 
+Show # OURS mine weapon campaign
+	AreaLevel <= 65
+	Rarity Rare
+	Class == "Crossbows"
+	BaseType == "Construct Crossbow" "Blackfire Crossbow" "Taut Crossbow" "Robust Crossbow" "Piercing Crossbow" "Painted Crossbow" "Twin Crossbow" "Cumbrous Crossbow" "Dedalian Crossbow" "Esoteric Crossbow" "Bleak Crossbow" "Stout Crossbow" "Flexed Crossbow" "Engraved Crossbow" "Intricate Crossbow" "Desolate Crossbow" "Infernal Crossbow" "Gemini Crossbow" "Elegant Crossbow" "Extravagant Crossbow" "Runeforged Piercing Crossbow"
+	SetFontSize 42
+	SetTextColor 0 0 0 255
+	SetBorderColor 0 0 0 255
+	SetBackgroundColor 215 215 215 255
+	PlayAlertSound 2 300
+	PlayEffect White Temp
+	MinimapIcon 1 White Moon
+
 Show # OURS mine weapon
 	Rarity Rare
 	Class == "Crossbows"
@@ -1024,6 +1037,18 @@ Show # OURS mine jewellery high
 	PlayAlertSound 2 300
 	PlayEffect White
 	MinimapIcon 0 White Moon
+
+Show # OURS mine jewellery campaign
+	AreaLevel <= 65
+	Rarity Rare
+	Class == "Amulets" "Belts" "Rings"
+	SetFontSize 42
+	SetTextColor 0 0 0 255
+	SetBorderColor 0 0 0 255
+	SetBackgroundColor 215 215 215 255
+	PlayAlertSound 2 300
+	PlayEffect White Temp
+	MinimapIcon 1 White Moon
 
 Show # OURS mine jewellery
 	Rarity Rare

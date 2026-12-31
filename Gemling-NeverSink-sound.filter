@@ -1002,6 +1002,19 @@ Show # OURS mine weapon high
 	PlayEffect White
 	MinimapIcon 0 White Moon
 
+Show # OURS mine weapon campaign
+	AreaLevel <= 65
+	Rarity Rare
+	Class == "Crossbows"
+	BaseType == "Construct Crossbow" "Blackfire Crossbow" "Taut Crossbow" "Robust Crossbow" "Piercing Crossbow" "Painted Crossbow" "Twin Crossbow" "Cumbrous Crossbow" "Dedalian Crossbow" "Esoteric Crossbow" "Bleak Crossbow" "Stout Crossbow" "Flexed Crossbow" "Engraved Crossbow" "Intricate Crossbow" "Desolate Crossbow" "Infernal Crossbow" "Gemini Crossbow" "Elegant Crossbow" "Extravagant Crossbow" "Runeforged Piercing Crossbow"
+	SetFontSize 42
+	SetTextColor 0 0 0 255
+	SetBorderColor 0 0 0 255
+	SetBackgroundColor 215 215 215 255
+	CustomAlertSound "ap-mine.wav" 300
+	PlayEffect White Temp
+	MinimapIcon 1 White Moon
+
 Show # OURS mine weapon
 	Rarity Rare
 	Class == "Crossbows"
@@ -1024,6 +1037,18 @@ Show # OURS mine jewellery high
 	CustomAlertSound "ap-mine.wav" 300
 	PlayEffect White
 	MinimapIcon 0 White Moon
+
+Show # OURS mine jewellery campaign
+	AreaLevel <= 65
+	Rarity Rare
+	Class == "Amulets" "Belts" "Rings"
+	SetFontSize 42
+	SetTextColor 0 0 0 255
+	SetBorderColor 0 0 0 255
+	SetBackgroundColor 215 215 215 255
+	CustomAlertSound "ap-mine.wav" 300
+	PlayEffect White Temp
+	MinimapIcon 1 White Moon
 
 Show # OURS mine jewellery
 	Rarity Rare
@@ -3884,7 +3909,7 @@ Show # %H8 $type->currency $tier->a !currency_a
 	SetTextColor 255 255 255 255
 	SetBorderColor 255 255 255 255
 	SetBackgroundColor 245 105 90 255
-	PlayAlertSound 1 300
+	CustomAlertSound "ap-best.wav" 300
 	PlayEffect Red
 	MinimapIcon 0 Red Circle
 
@@ -3895,7 +3920,7 @@ Show # %H7 $type->currency $tier->b !currency_b
 	SetTextColor 0 0 0 255
 	SetBorderColor 0 0 0 255
 	SetBackgroundColor 245 105 90 255
-	PlayAlertSound 2 300
+	CustomAlertSound "ap-best.wav" 300
 	PlayEffect Yellow
 	MinimapIcon 1 Yellow Circle
 
