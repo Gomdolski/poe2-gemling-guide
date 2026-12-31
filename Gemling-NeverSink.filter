@@ -219,6 +219,17 @@ Show # %H3 $type->gold $tier->any !gold_pilesmall
 	SetBorderColor 0 0 0 255
 	SetBackgroundColor 20 20 0 180
 
+Show # OURS chance belt
+	Mirrored False
+	Corrupted False
+	Rarity Normal
+	BaseType == "Heavy Belt" "Utility Belt"
+	SetFontSize 36
+	SetTextColor 0 0 0 255
+	SetBorderColor 0 0 0 255
+	SetBackgroundColor 240 180 100 255
+	MinimapIcon 2 White Circle
+
 #===============================================================================================================
 # [[0200]] Exotic Bases
 #===============================================================================================================
@@ -996,69 +1007,11 @@ Show # OURS mine weapon high
 	BaseType == "Construct Crossbow" "Blackfire Crossbow" "Taut Crossbow" "Robust Crossbow" "Piercing Crossbow" "Painted Crossbow" "Twin Crossbow" "Cumbrous Crossbow" "Dedalian Crossbow" "Esoteric Crossbow" "Bleak Crossbow" "Stout Crossbow" "Flexed Crossbow" "Engraved Crossbow" "Intricate Crossbow" "Desolate Crossbow" "Infernal Crossbow" "Gemini Crossbow" "Elegant Crossbow" "Extravagant Crossbow" "Runeforged Piercing Crossbow"
 	SetFontSize 45
 	SetTextColor 0 0 0 255
-	SetBorderColor 0 0 0 255
-	SetBackgroundColor 255 255 255 255
+	SetBorderColor 255 255 255 255
+	SetBackgroundColor 255 235 70 255
 	PlayAlertSound 2 300
-	PlayEffect White
-	MinimapIcon 0 White Moon
-
-Show # OURS mine weapon campaign
-	AreaLevel <= 65
-	Rarity Rare
-	Class == "Crossbows"
-	BaseType == "Construct Crossbow" "Blackfire Crossbow" "Taut Crossbow" "Robust Crossbow" "Piercing Crossbow" "Painted Crossbow" "Twin Crossbow" "Cumbrous Crossbow" "Dedalian Crossbow" "Esoteric Crossbow" "Bleak Crossbow" "Stout Crossbow" "Flexed Crossbow" "Engraved Crossbow" "Intricate Crossbow" "Desolate Crossbow" "Infernal Crossbow" "Gemini Crossbow" "Elegant Crossbow" "Extravagant Crossbow" "Runeforged Piercing Crossbow"
-	SetFontSize 42
-	SetTextColor 0 0 0 255
-	SetBorderColor 0 0 0 255
-	SetBackgroundColor 215 215 215 255
-	PlayAlertSound 2 300
-	PlayEffect White Temp
-	MinimapIcon 1 White Moon
-
-Show # OURS mine weapon
-	Rarity Rare
-	Class == "Crossbows"
-	BaseType == "Construct Crossbow" "Blackfire Crossbow" "Taut Crossbow" "Robust Crossbow" "Piercing Crossbow" "Painted Crossbow" "Twin Crossbow" "Cumbrous Crossbow" "Dedalian Crossbow" "Esoteric Crossbow" "Bleak Crossbow" "Stout Crossbow" "Flexed Crossbow" "Engraved Crossbow" "Intricate Crossbow" "Desolate Crossbow" "Infernal Crossbow" "Gemini Crossbow" "Elegant Crossbow" "Extravagant Crossbow" "Runeforged Piercing Crossbow"
-	SetFontSize 42
-	SetTextColor 0 0 0 255
-	SetBorderColor 0 0 0 255
-	SetBackgroundColor 215 215 215 255
-	PlayEffect White Temp
-	MinimapIcon 1 White Moon
-
-Show # OURS mine jewellery high
-	UnidentifiedItemTier >= 3
-	Rarity Rare
-	Class == "Amulets" "Belts" "Rings"
-	SetFontSize 45
-	SetTextColor 0 0 0 255
-	SetBorderColor 0 0 0 255
-	SetBackgroundColor 255 255 255 255
-	PlayAlertSound 2 300
-	PlayEffect White
-	MinimapIcon 0 White Moon
-
-Show # OURS mine jewellery campaign
-	AreaLevel <= 65
-	Rarity Rare
-	Class == "Amulets" "Belts" "Rings"
-	SetFontSize 42
-	SetTextColor 0 0 0 255
-	SetBorderColor 0 0 0 255
-	SetBackgroundColor 215 215 215 255
-	PlayAlertSound 2 300
-	PlayEffect White Temp
-	MinimapIcon 1 White Moon
-
-Show # OURS mine jewellery
-	Rarity Rare
-	Class == "Amulets" "Belts" "Rings"
-	SetFontSize 42
-	SetTextColor 0 0 0 255
-	SetBorderColor 0 0 0 255
-	SetBackgroundColor 215 215 215 255
-	PlayEffect White Temp
-	MinimapIcon 1 White Moon
+	PlayEffect Yellow
+	MinimapIcon 0 Yellow Moon
 
 Show # OURS mine armour high
 	UnidentifiedItemTier >= 3
@@ -1068,45 +1021,90 @@ Show # OURS mine armour high
 	BaseArmour > 0
 	SetFontSize 45
 	SetTextColor 0 0 0 255
-	SetBorderColor 0 0 0 255
-	SetBackgroundColor 255 255 255 255
+	SetBorderColor 255 255 255 255
+	SetBackgroundColor 255 235 70 255
 	PlayAlertSound 2 300
-	PlayEffect White
-	MinimapIcon 0 White Moon
+	PlayEffect Yellow
+	MinimapIcon 0 Yellow Moon
+
+Show # OURS mine jewellery high
+	UnidentifiedItemTier >= 3
+	Rarity Rare
+	Class == "Amulets" "Belts" "Rings"
+	SetFontSize 45
+	SetTextColor 0 0 0 255
+	SetBorderColor 255 255 255 255
+	SetBackgroundColor 255 235 70 255
+	PlayAlertSound 2 300
+	PlayEffect Yellow
+	MinimapIcon 0 Yellow Moon
+
+Show # OURS mine weapon campaign
+	AreaLevel <= 65
+	Rarity Rare
+	Class == "Crossbows"
+	BaseType == "Construct Crossbow" "Blackfire Crossbow" "Taut Crossbow" "Robust Crossbow" "Piercing Crossbow" "Painted Crossbow" "Twin Crossbow" "Cumbrous Crossbow" "Dedalian Crossbow" "Esoteric Crossbow" "Bleak Crossbow" "Stout Crossbow" "Flexed Crossbow" "Engraved Crossbow" "Intricate Crossbow" "Desolate Crossbow" "Infernal Crossbow" "Gemini Crossbow" "Elegant Crossbow" "Extravagant Crossbow" "Runeforged Piercing Crossbow"
+	SetFontSize 45
+	SetTextColor 0 0 0 255
+	SetBorderColor 255 255 255 255
+	SetBackgroundColor 255 235 70 255
+	PlayAlertSound 2 300
+	PlayEffect Yellow
+	MinimapIcon 0 Yellow Moon
+
+Show # OURS mine jewellery campaign
+	AreaLevel <= 65
+	Rarity Rare
+	Class == "Amulets" "Belts" "Rings"
+	SetFontSize 45
+	SetTextColor 0 0 0 255
+	SetBorderColor 255 255 255 255
+	SetBackgroundColor 255 235 70 255
+	PlayAlertSound 2 300
+	PlayEffect Yellow
+	MinimapIcon 0 Yellow Moon
+
+Show # OURS mine jewellery
+	Rarity Rare
+	Class == "Amulets" "Belts" "Rings"
+	SetFontSize 40
+	SetTextColor 0 0 0 255
+	SetBorderColor 0 0 0 255
+	SetBackgroundColor 205 185 50 255
+	MinimapIcon 1 Yellow Moon
+
+Show # OURS mine weapon
+	Rarity Rare
+	Class == "Crossbows"
+	BaseType == "Construct Crossbow" "Blackfire Crossbow" "Taut Crossbow" "Robust Crossbow" "Piercing Crossbow" "Painted Crossbow" "Twin Crossbow" "Cumbrous Crossbow" "Dedalian Crossbow" "Esoteric Crossbow" "Bleak Crossbow" "Stout Crossbow" "Flexed Crossbow" "Engraved Crossbow" "Intricate Crossbow" "Desolate Crossbow" "Infernal Crossbow" "Gemini Crossbow" "Elegant Crossbow" "Extravagant Crossbow" "Runeforged Piercing Crossbow"
+	SetFontSize 40
+	SetTextColor 0 0 0 255
+	SetBorderColor 0 0 0 255
+	SetBackgroundColor 205 185 50 255
+	MinimapIcon 1 Yellow Moon
 
 Show # OURS mine armour
+	AreaLevel <= 64
 	Rarity Rare
 	Class == "Body Armours" "Boots" "Gloves" "Helmets"
 	BaseEnergyShield 0
 	BaseArmour > 0
-	AreaLevel <= 64
-	SetFontSize 42
+	SetFontSize 40
 	SetTextColor 0 0 0 255
 	SetBorderColor 0 0 0 255
-	SetBackgroundColor 215 215 215 255
-	PlayEffect White Temp
-	MinimapIcon 1 White Moon
+	SetBackgroundColor 205 185 50 255
+	MinimapIcon 1 Yellow Moon
 
 Show # OURS mate weapon high
 	UnidentifiedItemTier >= 3
 	Rarity Rare
 	Class == "Daggers"
 	SetFontSize 42
-	SetTextColor 255 255 255 255
-	SetBorderColor 255 255 255 255
-	SetBackgroundColor 60 60 60 255
-	PlayEffect White
-	MinimapIcon 0 White Raindrop
-
-Show # OURS mate weapon
-	Rarity Rare
-	Class == "Daggers"
-	SetFontSize 38
-	SetTextColor 255 255 255 255
-	SetBorderColor 255 255 255 255
-	SetBackgroundColor 25 25 25 255
-	PlayEffect White Temp
-	MinimapIcon 1 White Raindrop
+	SetTextColor 255 235 70 255
+	SetBorderColor 255 235 70 255
+	SetBackgroundColor 0 0 0 255
+	PlayEffect Yellow Temp
+	MinimapIcon 1 Yellow Raindrop
 
 Show # OURS mate armour high
 	UnidentifiedItemTier >= 3
@@ -1116,25 +1114,33 @@ Show # OURS mate armour high
 	BaseEvasion 0
 	BaseArmour 0
 	SetFontSize 42
-	SetTextColor 255 255 255 255
-	SetBorderColor 255 255 255 255
-	SetBackgroundColor 60 60 60 255
-	PlayEffect White
-	MinimapIcon 0 White Raindrop
+	SetTextColor 255 235 70 255
+	SetBorderColor 255 235 70 255
+	SetBackgroundColor 0 0 0 255
+	PlayEffect Yellow Temp
+	MinimapIcon 1 Yellow Raindrop
+
+Show # OURS mate weapon
+	Rarity Rare
+	Class == "Daggers"
+	SetFontSize 34
+	SetTextColor 255 235 70 255
+	SetBorderColor 255 235 70 255
+	SetBackgroundColor 0 0 0 255
+	MinimapIcon 2 Yellow Raindrop
 
 Show # OURS mate armour
+	AreaLevel <= 64
 	Rarity Rare
 	Class == "Body Armours" "Boots" "Gloves" "Helmets"
 	BaseEnergyShield > 0
 	BaseEvasion 0
 	BaseArmour 0
-	AreaLevel <= 64
-	SetFontSize 38
-	SetTextColor 255 255 255 255
-	SetBorderColor 255 255 255 255
-	SetBackgroundColor 25 25 25 255
-	PlayEffect White Temp
-	MinimapIcon 1 White Raindrop
+	SetFontSize 34
+	SetTextColor 255 235 70 255
+	SetBorderColor 255 235 70 255
+	SetBackgroundColor 0 0 0 255
+	MinimapIcon 2 Yellow Raindrop
 
 #===============================================================================================================
 # [[0800]] High Unidentified Mod Tier
@@ -2716,6 +2722,32 @@ Show # %H5 $type->verisium $tier->any !xeno_d
 	PlayEffect Yellow Temp
 	MinimapIcon 2 White UpsideDownHouse
 
+Show # OURS rune big
+	Class == "Augment"
+	BaseType == "Iron Rune" "Body Rune" "Storm Rune" "Robust Rune" "Lesser Robust Rune" "Lesser Body Rune" "Lesser Iron Rune" "Lesser Adept Rune" "Lesser Resolve Rune"
+	SetFontSize 42
+	SetTextColor 0 0 0 255
+	SetBorderColor 0 0 0 255
+	SetBackgroundColor 245 139 87 255
+	PlayAlertSound 1 300
+	PlayEffect White
+	MinimapIcon 1 Yellow Circle
+
+Show # OURS rune some
+	Class == "Augment"
+	BaseType == "Adept Rune" "Charging Rune" "Desert Rune" "Glacial Rune" "Greater Adept Rune" "Greater Body Rune" "Greater Charging Rune" "Greater Iron Rune" "Greater Robust Rune" "Inspiration Rune" "Lesser Charging Rune" "Lesser Desert Rune" "Lesser Glacial Rune" "Lesser Rebirth Rune" "Lesser Storm Rune" "Lesser Ward Rune" "Rebirth Rune" "Resolve Rune" "Ward Rune"
+	SetFontSize 36
+	SetTextColor 0 0 0 255
+	SetBorderColor 0 0 0 255
+	SetBackgroundColor 240 180 100 255
+	MinimapIcon 2 White Circle
+
+Show # OURS rune low
+	Class == "Augment"
+	BaseType == "Greater Resolve Rune" "Greater Rebirth Rune" "Greater Mind Rune" "Greater Desert Rune" "Greater Glacial Rune" "Greater Storm Rune" "Greater Inspiration Rune" "Greater Stone Rune" "Mind Rune" "Stone Rune" "Lesser Stone Rune" "Lesser Mind Rune" "Lesser Inspiration Rune"
+	SetFontSize 30
+	SetTextColor 220 175 132 255
+
 #===============================================================================================================
 # [[1900]] Socketables - Runes and Soul Cores
 #===============================================================================================================
@@ -2995,6 +3027,22 @@ Show # $type->relics->generic $tier->relicminimal !utility_minimize
 	BaseType == "Amphora Relic" "Coffer Relic" "Incense Relic" "Seal Relic" "Tapestry Relic" "Urn Relic" "Vase Relic"
 	SetFontSize 18
 	SetBackgroundColor 20 20 0 0
+
+Show # OURS gem low
+	GemLevel <= 12
+	BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
+	AreaLevel >= 45
+	AreaLevel <= 64
+	SetFontSize 30
+	SetTextColor 20 240 240 255
+
+Show # OURS support low
+	GemLevel <= 2
+	BaseType "Uncut Support Gem"
+	AreaLevel >= 45
+	AreaLevel <= 64
+	SetFontSize 30
+	SetTextColor 20 240 240 255
 
 #===============================================================================================================
 # [[2200]] Gems and Uncut Gems
@@ -3833,6 +3881,17 @@ Show # $type->waystones $tier->restex !utility_unknownitem
 	PlayAlertSound 3 300
 	PlayEffect Pink
 	MinimapIcon 0 Pink Pentagon
+
+Show # OURS currency low
+	Class == "Stackable Currency"
+	BaseType == "Regal Orb" "Artificer's Orb" "Orb of Transmutation" "Orb of Augmentation" "Greater Orb of Transmutation" "Greater Orb of Augmentation"
+	SetFontSize 30
+	SetTextColor 220 175 132 255
+
+Show # OURS currency tiny
+	Class == "Stackable Currency"
+	BaseType == "Lesser Jeweller's Orb" "Scroll of Wisdom" "Transmutation Shard" "Regal Shard" "Artificer's Shard"
+	SetFontSize 28
 
 #===============================================================================================================
 # [[2500]] Currency - Exceptions - Leveling Currencies
@@ -4938,6 +4997,13 @@ Show # %D3 $type->leveling->salvagable $tier->socketsothers !itemproperty_salvag
 	SetFontSize 35
 	SetBorderColor 127 127 127
 
+Show # OURS charm campaign
+	Rarity Normal Magic
+	Class == "Charms"
+	AreaLevel >= 45
+	AreaLevel <= 64
+	SetFontSize 28
+
 #===============================================================================================================
 # [[3400]] Leveling - Hide outdated leveling flasks
 #===============================================================================================================
@@ -5153,6 +5219,16 @@ Show # %D2 $type->leveling->charms $tier->any !typebased_flaskcharms
 	SetFontSize 40
 	SetBorderColor 100 100 100
 	SetBackgroundColor 10 60 40
+
+Show # OURS other rares campaign
+	Rarity Rare
+	UnidentifiedItemTier <= 2
+	AreaLevel >= 45
+	AreaLevel <= 64
+	Class == "Body Armours" "Boots" "Bows" "Bucklers" "Crest Shields" "Crossbows" "Daggers" "Foci" "Gloves" "Helmets" "One Hand Maces" "One Hand Swords" "Quarterstaves" "Quivers" "Sceptres" "Spears" "Staves" "Talismans" "Targes" "Tower Shields" "Traps" "Two Hand Maces" "Two Hand Swords" "Wands"
+	SetFontSize 28
+	SetTextColor 255 235 70 255
+	SetBackgroundColor 0 0 0 160
 
 #===============================================================================================================
 # [[3600]] Leveling - Rules
@@ -5457,7 +5533,7 @@ Show # %H3 $type->leveling->rare->remaining $tier->any class == "body armours" "
 
 Hide # OURS campaign normal
 	Rarity Normal
-	Class == "Body Armours" "Boots" "Bows" "Bucklers" "Crest Shields" "Crossbows" "Daggers" "Foci" "Gloves" "Helmets" "One Hand Maces" "One Hand Swords" "Quarterstaves" "Quivers" "Sceptres" "Spears" "Staves" "Talismans" "Targes" "Tower Shields" "Traps" "Two Hand Maces" "Two Hand Swords" "Wands"
+	Class == "Body Armours" "Boots" "Bows" "Bucklers" "Crest Shields" "Crossbows" "Daggers" "Foci" "Gloves" "Helmets" "One Hand Maces" "One Hand Swords" "Quarterstaves" "Quivers" "Sceptres" "Spears" "Staves" "Talismans" "Targes" "Tower Shields" "Traps" "Two Hand Maces" "Two Hand Swords" "Wands" "Amulets" "Belts" "Rings"
 	AreaLevel >= 45
 	AreaLevel <= 64
 	SetFontSize 18
@@ -5465,7 +5541,7 @@ Hide # OURS campaign normal
 
 Hide # OURS campaign magic
 	Rarity Magic
-	Class == "Body Armours" "Boots" "Bows" "Bucklers" "Crest Shields" "Daggers" "Foci" "Gloves" "Helmets" "One Hand Maces" "One Hand Swords" "Quarterstaves" "Quivers" "Sceptres" "Spears" "Staves" "Talismans" "Targes" "Tower Shields" "Traps" "Two Hand Maces" "Two Hand Swords" "Wands"
+	Class == "Body Armours" "Boots" "Bows" "Bucklers" "Crest Shields" "Daggers" "Foci" "Gloves" "Helmets" "One Hand Maces" "One Hand Swords" "Quarterstaves" "Quivers" "Sceptres" "Spears" "Staves" "Talismans" "Targes" "Tower Shields" "Traps" "Two Hand Maces" "Two Hand Swords" "Wands" "Amulets" "Belts" "Rings"
 	AreaLevel >= 45
 	AreaLevel <= 64
 	SetFontSize 18
