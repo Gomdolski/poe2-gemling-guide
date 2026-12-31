@@ -82,7 +82,7 @@ th,td{text-align:left;vertical-align:top;padding:10px 16px 10px 0;border-top:1px
 .dps li>div>b{display:block;font-size:16px;line-height:1.4}.dps span{display:block;font-size:15px;color:var(--soft)}.dps span b{color:var(--ink)}
 .up{text-align:right;font-weight:700;font-size:15px;line-height:1.4}.up u{display:block;height:8px;margin-top:6px;background:var(--line);border-radius:3px;overflow:hidden}.up s{display:block;height:100%;background:var(--acc)}
 .no-up{margin:8px 0 0;padding:11px 0 0 1.15em;border-top:1px solid var(--line);font-size:15px;color:var(--soft);display:grid;gap:6px}.no-up b{color:var(--ink)}
-ol.t{margin:8px 0 0;padding-left:1.25em}ol.t li{margin-bottom:7px}
+ol.t,ul.t{margin:8px 0 0;padding-left:1.25em}ol.t li{margin-bottom:7px}
 dl{margin:16px 0 0}dt{font-weight:700;font-size:16px;border-top:1px solid var(--line);padding-top:11px}dd{margin:2px 0 13px;color:var(--soft);font-size:15px}dd b,.rank span b,.flow p b{color:var(--ink)}
 footer{font-size:14px;color:var(--soft)}footer p{max-width:88ch}footer p+p{margin-top:8px}
 @media(max-width:600px){.stage button{font-size:15px;padding:6px 2px}.stage button span{font-size:13px;line-height:1.2}.stack thead{display:none}.stack tr{display:grid;border-top:1px solid var(--line);padding-block:10px}.stack th,.stack td{border:0;padding:2px 0}}
@@ -105,7 +105,7 @@ footer{font-size:14px;color:var(--soft)}footer p{max-width:88ch}footer p+p{margi
 <p>소이 사격으로 불을 붙이고, 기름 유탄으로 그 불을 옆으로 번지게 하는 석궁 빌드예요. 단계를 누르면 지도, 장비, 스킬이 같이 바뀌어요.</p>
 <p style="font-size:15px"><b>12월 30일에 고친 것:</b> 유탄이 두 개씩 나가게 하는 집속 폭탄을 뺐어요(15번, 35번). 레벨 53 캐릭터에 맞춰 찍은 칸과 무기 세트 안내를 고쳤어요</p>
 <p class="char"><a class="go" href="https://poe.ninja/ko/poe2/profile/dori-2758/conquerorsofwraeclast/character/%EA%B8%B8%EC%AD%89%EB%8F%84%EB%A6%AC" target="_blank" rel="noopener noreferrer">캐릭터 보기 (poe.ninja)</a><span>게임에서 캐릭터 선택 화면에 나갔다 오면 몇 분 안에 새 장비로 바뀌어요.</span></p>
-<nav class="jump" aria-label="바로 가기"><a href="#dps">유효 옵션</a><a href="#calc">왜? 계산</a><a href="#mapS">패시브</a><a href="#sets">무기 1번·2번</a><a href="#ascS">전직</a><a href="#order">찍는 순서</a><a href="#gear">장비</a><a href="#skills">스킬</a><a href="#play">조작</a><a href="#help">안 될 때</a></nav>
+<nav class="jump" aria-label="바로 가기"><a href="#dps">유효 옵션</a><a href="#calc">왜? 계산</a><a href="#mapS">패시브</a><a href="#sets">무기 1번·2번</a><a href="#ascS">전직</a><a href="#order">찍는 순서</a><a href="#gear">장비</a><a href="#skills">스킬</a><a href="#play">조작</a><a href="#filter">아이템 필터</a><a href="#help">안 될 때</a></nav>
 </div></header>
 <nav class="stage" aria-label="단계 고르기"><div class="in" id="stages"></div></nav>
 <section class="band mapband" id="mapS"><div class="in mapgrid">
@@ -227,6 +227,17 @@ footer{font-size:14px;color:var(--soft)}footer p{max-width:88ch}footer p+p{margi
 <div><dt>석궁: 사막 룬, 나중에 철 룬</dt><dd>육성 중엔 <b>사막 룬</b>(화염 피해 7~11 추가). 엔드게임 석궁처럼 물리 피해가 높아지면 <b>철 룬</b>(물리 피해 16% 증가)이 조금 더 세요. 레벨 30부터는 상위 룬을 써요. 폭풍 룬과 빙하 룬은 석궁에 넣지 마세요.</dd></div>
 <div><dt>방어구: 모자란 저항부터</dt><dd>화염은 <b>사막 룬</b>, 냉기는 <b>빙하 룬</b>, 번개는 <b>폭풍 룬</b>이 각각 +14%예요. 저항 75%가 다 찼으면 <b>육신 룬</b>(생명력 +60)으로 바꿔요.</dd></div>
 </dl></div></section>
+<section class="band pale" id="filter"><div class="in">
+<h2>아이템 필터</h2>
+<p>땅에 떨어진 것 중 필요한 것만 크게 보여 줘요. 네버싱크 필터에 이 빌드 규칙을 더한 거예요(12월 31일).</p>
+<p class="char"><a class="go" href="Gemling-NeverSink.filter" download>필터 내려받기</a><span>공식 네버싱크 필터가 아니라 우리가 고친 파일이에요.</span></p>
+<div class="cols two">
+<div><h3>넣는 법</h3><ol class="t"><li>내려받은 파일을 <b>문서 &gt; My Games &gt; Path of Exile 2</b> 폴더에 넣어요.</li><li>게임에서 Esc, 옵션, 게임 순서로 들어가요.</li><li>아이템 필터에서 <b>Gemling-NeverSink</b>를 골라요. 안 보이면 옆의 새로고침을 눌러요.</li></ol></div>
+<div><h3>미니맵 모양</h3><ul class="t"><li><b>달</b>: 내 장비 후보. 석궁, 반지, 목걸이, 허리띠, 방어도 방어구예요.</li><li><b>물방울</b>: 몽크에게 줄 것. 단검과 보호막 방어구예요.</li><li><b>다이아몬드</b>: 팔 수 있는 흰템, 홈이 더 뚫린 장비, 주얼이에요.</li><li><b>세모</b>: 젬. <b>동그라미</b>와 <b>별</b>: 주로 오브예요.</li></ul></div>
+</div>
+<p>레벨 45~64 지역에서는 일반·마법 장비를 숨겨요. 석궁, 장신구, 퀄리티나 홈이 있는 건 그대로 보여요. 유탄이 하나 더 나가는 석궁은 달 표시를 안 해요.</p>
+<p>원본: <a href="https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2" target="_blank" rel="noopener noreferrer">NeverSink's filter for PoE2</a> (MIT 라이선스)</p>
+</div></section>
 <section class="band pale" id="help"><div class="in">
 <h2>뭔가 약하거나 이상할 때</h2>
 <div class="cols two">
