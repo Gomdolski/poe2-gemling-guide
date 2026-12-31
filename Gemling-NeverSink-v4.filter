@@ -3660,7 +3660,7 @@ Show # $type->waystones $tier->corrupted8high !maps_specialb
 	SetTextColor 145 30 220 255
 	SetBorderColor 145 30 220 255
 	SetBackgroundColor 235 220 245 255
-	CustomAlertSound "ap-map.mp3" 300
+	PlayAlertSound 5 300
 	PlayEffect Red
 	MinimapIcon 0 Purple Square
 
@@ -3671,7 +3671,7 @@ Show # $type->waystones $tier->enchanted1 !maps_specialb
 	SetTextColor 145 30 220 255
 	SetBorderColor 145 30 220 255
 	SetBackgroundColor 235 220 245 255
-	CustomAlertSound "ap-map.mp3" 300
+	PlayAlertSound 5 300
 	PlayEffect Red
 	MinimapIcon 0 Purple Square
 
@@ -3683,7 +3683,7 @@ Show # %D5 $type->waystones $tier->enchanted2 !maps_specialc
 	SetTextColor 145 30 220 255
 	SetBorderColor 145 30 220 255
 	SetBackgroundColor 200 200 200 255
-	CustomAlertSound "ap-map.mp3" 300
+	PlayAlertSound 4 300
 	PlayEffect Yellow
 	MinimapIcon 2 Purple Square
 
@@ -3695,7 +3695,7 @@ Show # %D4 $type->waystones $tier->enchanted34 !maps_specialc
 	SetTextColor 145 30 220 255
 	SetBorderColor 145 30 220 255
 	SetBackgroundColor 200 200 200 255
-	CustomAlertSound "ap-map.mp3" 300
+	PlayAlertSound 4 300
 	PlayEffect Yellow
 	MinimapIcon 2 Purple Square
 
@@ -3706,7 +3706,7 @@ Show # %H4 $type->waystones $tier->corrupted8 !maps_specialc
 	SetTextColor 145 30 220 255
 	SetBorderColor 145 30 220 255
 	SetBackgroundColor 200 200 200 255
-	CustomAlertSound "ap-map.mp3" 300
+	PlayAlertSound 4 300
 	PlayEffect Yellow
 	MinimapIcon 2 Purple Square
 
@@ -3721,7 +3721,7 @@ Show # $type->waystones $tier->waystone_t16 !maps_specialb
 	SetTextColor 145 30 220 255
 	SetBorderColor 145 30 220 255
 	SetBackgroundColor 235 220 245 255
-	CustomAlertSound "ap-map.mp3" 300
+	PlayAlertSound 5 300
 	PlayEffect Red
 	MinimapIcon 0 Purple Square
 
@@ -3730,7 +3730,7 @@ Show # $type->waystones $tier->waystone_t15 !maps_regularhighest
 	Class == "Waystones"
 	SetTextColor 0 0 0 255
 	SetBackgroundColor 235 235 235 255
-	CustomAlertSound "ap-map.mp3" 300
+	PlayAlertSound 5 300
 	PlayEffect Yellow
 	MinimapIcon 1 Red Square
 
@@ -3741,7 +3741,7 @@ Show # %D5 $type->waystones $tier->waystone_t14 !maps_regularhigh
 	Class == "Waystones"
 	SetTextColor 0 0 0 255
 	SetBackgroundColor 200 200 200 255
-	CustomAlertSound "ap-map.mp3" 300
+	PlayAlertSound 4 300
 	PlayEffect Yellow Temp
 	MinimapIcon 1 Yellow Square
 
@@ -3750,7 +3750,7 @@ Show # %DS3 $type->waystones $tier->waystone_t13 !maps_regularhigh
 	Class == "Waystones"
 	SetTextColor 0 0 0 255
 	SetBackgroundColor 200 200 200 255
-	CustomAlertSound "ap-map.mp3" 300
+	PlayAlertSound 4 300
 	PlayEffect Yellow Temp
 	MinimapIcon 1 Yellow Square
 
@@ -3759,7 +3759,7 @@ Show # %DS3 $type->waystones $tier->waystone_t12 !maps_regularhigh
 	Class == "Waystones"
 	SetTextColor 0 0 0 255
 	SetBackgroundColor 200 200 200 255
-	CustomAlertSound "ap-map.mp3" 300
+	PlayAlertSound 4 300
 	PlayEffect Yellow Temp
 	MinimapIcon 1 Yellow Square
 
@@ -3770,7 +3770,7 @@ Show # %DS3 $type->waystones $tier->waystone_t11 !maps_regularmid
 	Class == "Waystones"
 	SetTextColor 255 255 255 255
 	SetBackgroundColor 20 20 0 255
-	CustomAlertSound "ap-map.mp3" 300
+	PlayAlertSound 4 300
 	PlayEffect White Temp
 	MinimapIcon 1 White Square
 
@@ -3779,7 +3779,7 @@ Show # %DS3 $type->waystones $tier->waystone_t10 !maps_regularmid
 	Class == "Waystones"
 	SetTextColor 255 255 255 255
 	SetBackgroundColor 20 20 0 255
-	CustomAlertSound "ap-map.mp3" 300
+	PlayAlertSound 4 300
 	PlayEffect White Temp
 	MinimapIcon 1 White Square
 
@@ -3788,7 +3788,7 @@ Show # %DS3 $type->waystones $tier->waystone_t9 !maps_regularmid
 	Class == "Waystones"
 	SetTextColor 255 255 255 255
 	SetBackgroundColor 20 20 0 255
-	CustomAlertSound "ap-map.mp3" 300
+	PlayAlertSound 4 300
 	PlayEffect White Temp
 	MinimapIcon 1 White Square
 
@@ -3797,7 +3797,7 @@ Show # %DS3 $type->waystones $tier->waystone_t8 !maps_regularmid
 	Class == "Waystones"
 	SetTextColor 255 255 255 255
 	SetBackgroundColor 20 20 0 255
-	CustomAlertSound "ap-map.mp3" 300
+	PlayAlertSound 4 300
 	PlayEffect White Temp
 	MinimapIcon 1 White Square
 
@@ -3806,7 +3806,7 @@ Show # %DS3 $type->waystones $tier->waystone_t7 !maps_regularmid
 	Class == "Waystones"
 	SetTextColor 255 255 255 255
 	SetBackgroundColor 20 20 0 255
-	CustomAlertSound "ap-map.mp3" 300
+	PlayAlertSound 4 300
 	PlayEffect White Temp
 	MinimapIcon 1 White Square
 
@@ -3817,7 +3817,7 @@ Show # %DS3 $type->waystones $tier->waystone_t6 !maps_regularlow
 	Class == "Waystones"
 	SetTextColor 255 255 255 255
 	SetBackgroundColor 20 20 0 255
-	CustomAlertSound "ap-map.mp3" 300
+	PlayAlertSound 4 300
 	PlayEffect White Temp
 	MinimapIcon 2 White Square
 
@@ -3826,7 +3826,7 @@ Show # %DS3 $type->waystones $tier->waystone_t5 !maps_regularlow
 	Class == "Waystones"
 	SetTextColor 255 255 255 255
 	SetBackgroundColor 20 20 0 255
-	CustomAlertSound "ap-map.mp3" 300
+	PlayAlertSound 4 300
 	PlayEffect White Temp
 	MinimapIcon 2 White Square
 
@@ -3835,7 +3835,7 @@ Show # %DS3 $type->waystones $tier->waystone_t4 !maps_regularlow
 	Class == "Waystones"
 	SetTextColor 255 255 255 255
 	SetBackgroundColor 20 20 0 255
-	CustomAlertSound "ap-map.mp3" 300
+	PlayAlertSound 4 300
 	PlayEffect White Temp
 	MinimapIcon 2 White Square
 
@@ -3844,7 +3844,7 @@ Show # %DS3 $type->waystones $tier->waystone_t3 !maps_regularlow
 	Class == "Waystones"
 	SetTextColor 255 255 255 255
 	SetBackgroundColor 20 20 0 255
-	CustomAlertSound "ap-map.mp3" 300
+	PlayAlertSound 4 300
 	PlayEffect White Temp
 	MinimapIcon 2 White Square
 
@@ -3853,7 +3853,7 @@ Show # %DS3 $type->waystones $tier->waystone_t2 !maps_regularlow
 	Class == "Waystones"
 	SetTextColor 255 255 255 255
 	SetBackgroundColor 20 20 0 255
-	CustomAlertSound "ap-map.mp3" 300
+	PlayAlertSound 4 300
 	PlayEffect White Temp
 	MinimapIcon 2 White Square
 
@@ -3862,7 +3862,7 @@ Show # %DS3 $type->waystones $tier->waystone_t1 !maps_regularlow
 	Class == "Waystones"
 	SetTextColor 255 255 255 255
 	SetBackgroundColor 20 20 0 255
-	CustomAlertSound "ap-map.mp3" 300
+	PlayAlertSound 4 300
 	PlayEffect White Temp
 	MinimapIcon 2 White Square
 
@@ -3871,7 +3871,7 @@ Show # %D4 $type->waystones $tier->waystone_rares_other !maps_regularlow
 	Class == "Waystones"
 	SetTextColor 255 255 255 255
 	SetBackgroundColor 20 20 0 255
-	CustomAlertSound "ap-map.mp3" 300
+	PlayAlertSound 4 300
 	PlayEffect White Temp
 	MinimapIcon 2 White Square
 
@@ -3888,7 +3888,7 @@ Show # $type->waystones $tier->restex !utility_unknownitem
 	SetTextColor 0 255 255 255
 	SetBorderColor 0 255 255 255
 	SetBackgroundColor 255 0 255 255
-	CustomAlertSound "ap-map.mp3" 300
+	PlayAlertSound 3 300
 	PlayEffect Pink
 	MinimapIcon 0 Pink Pentagon
 
