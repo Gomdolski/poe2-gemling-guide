@@ -386,7 +386,7 @@ Show # %D9 $type->exotic->exceptional $tier->chancingoverqual !itemproperty_acha
 	SetTextColor 125 255 89 255
 	SetBorderColor 125 255 89 255
 	SetBackgroundColor 0 50 0
-	PlayAlertSound 1 300
+	CustomAlertSound "ap-best.mp3" 300
 	PlayEffect Red
 	MinimapIcon 0 Red Diamond
 
@@ -400,7 +400,7 @@ Show # %D9 $type->exotic->exceptional $tier->chancingoversocket3 !itemproperty_a
 	SetTextColor 125 255 89 255
 	SetBorderColor 125 255 89 255
 	SetBackgroundColor 0 50 0
-	PlayAlertSound 1 300
+	CustomAlertSound "ap-best.mp3" 300
 	PlayEffect Red
 	MinimapIcon 0 Red Diamond
 
@@ -414,7 +414,7 @@ Show # %D9 $type->exotic->exceptional $tier->chancingoversocket2 !itemproperty_a
 	SetTextColor 125 255 89 255
 	SetBorderColor 125 255 89 255
 	SetBackgroundColor 0 50 0
-	PlayAlertSound 1 300
+	CustomAlertSound "ap-best.mp3" 300
 	PlayEffect Red
 	MinimapIcon 0 Red Diamond
 
@@ -500,7 +500,7 @@ Show # %D7 $type->chancing $tier->chancea !itemproperty_achancing
 	SetTextColor 125 255 89 255
 	SetBorderColor 125 255 89 255
 	SetBackgroundColor 0 50 0
-	PlayAlertSound 1 300
+	CustomAlertSound "ap-best.mp3" 300
 	PlayEffect Red
 	MinimapIcon 0 Red Diamond
 
@@ -525,7 +525,7 @@ Show # OURS sell 82 best
 	SetTextColor 255 255 255 255
 	SetBorderColor 255 255 255 255
 	SetBackgroundColor 0 0 0 255
-	CustomAlertSound "ap-sell.mp3" 300
+	CustomAlertSound "ap-best.mp3" 300
 	PlayEffect White
 	MinimapIcon 0 White Diamond
 
@@ -936,7 +936,7 @@ Show # $type->decorators->rareeg $tier->corruptedraresimplicit !exotics_corrupth
 #	SetTextColor 255 255 255 255
 #	SetBorderColor 255 127 127 255
 #	SetBackgroundColor 65 0 0
-#	PlayAlertSound 1 300
+#	CustomAlertSound "ap-best.mp3" 300
 #	PlayEffect Red
 #	MinimapIcon 0 Red Diamond
 
@@ -961,7 +961,7 @@ Show # $type->decorators->rareeg $tier->corruptedraresimplicit !exotics_corrupth
 #	SetTextColor 255 255 255 255
 #	SetBorderColor 255 127 127 255
 #	SetBackgroundColor 65 0 0
-#	PlayAlertSound 1 300
+#	CustomAlertSound "ap-best.mp3" 300
 #	PlayEffect Red
 #	MinimapIcon 0 Red Diamond
 
@@ -2620,7 +2620,7 @@ Show # %H8 $type->xenotiering $tier->a !xeno_a
 	SetTextColor 255 255 255 255
 	SetBorderColor 255 255 255 255
 	SetBackgroundColor 28 55 135 255
-	PlayAlertSound 1 300
+	CustomAlertSound "ap-best.mp3" 300
 	PlayEffect Red
 	MinimapIcon 0 Red UpsideDownHouse
 
@@ -2671,7 +2671,7 @@ Show # $type->legacytemp $tier->any !xeno_a
 	SetTextColor 255 255 255 255
 	SetBorderColor 255 255 255 255
 	SetBackgroundColor 28 55 135 255
-	PlayAlertSound 1 300
+	CustomAlertSound "ap-best.mp3" 300
 	PlayEffect Red
 	MinimapIcon 0 Red UpsideDownHouse
 
@@ -2759,7 +2759,7 @@ Show # %H8 $type->sockets->general $tier->a !currency_a
 	SetTextColor 255 255 255 255
 	SetBorderColor 255 255 255 255
 	SetBackgroundColor 245 105 90 255
-	PlayAlertSound 1 300
+	CustomAlertSound "ap-best.mp3" 300
 	PlayEffect Red
 	MinimapIcon 0 Red Circle
 
@@ -2846,7 +2846,7 @@ Show # %H8 $type->specialcurrency->wombgifts $tier->a !currency_a
 	SetTextColor 255 255 255 255
 	SetBorderColor 255 255 255 255
 	SetBackgroundColor 245 105 90 255
-	PlayAlertSound 1 300
+	CustomAlertSound "ap-best.mp3" 300
 	PlayEffect Red
 	MinimapIcon 0 Red Circle
 
@@ -3019,7 +3019,7 @@ Show # %H8 $type->gems->lineage $tier->a !uniques_a
 	SetTextColor 255 255 255 255
 	SetBorderColor 255 255 255 255
 	SetBackgroundColor 188 96 37 255
-	PlayAlertSound 1 300
+	CustomAlertSound "ap-best.mp3" 300
 	PlayEffect Red
 	MinimapIcon 0 Yellow Star
 
@@ -3924,6 +3924,17 @@ Show # %H7 $type->currency $tier->b !currency_b
 	PlayEffect Yellow
 	MinimapIcon 1 Yellow Circle
 
+Show # OURS money
+	Class == "Incubators" "Stackable Currency"
+	BaseType == "Exalted Orb" "Gemcutter's Prism"
+	SetFontSize 42
+	SetTextColor 0 0 0 255
+	SetBorderColor 0 0 0 255
+	SetBackgroundColor 245 139 87 255
+	CustomAlertSound "ap-best.mp3" 300
+	PlayEffect White
+	MinimapIcon 1 Yellow Circle
+
 Show # %H6 $type->currency $tier->c !currency_c
 	Class == "Incubators" "Stackable Currency"
 	BaseType == "Arcanist's Etcher" "Armourer's Scrap" "Blacksmith's Whetstone" "Chance Shard" "Cyclonic Alloy" "Exalted Orb" "Exceptional Verisium" "Gemcutter's Prism" "Glassblower's Bauble" "Gnawed Rib" "Greater Jeweller's Orb" "Greater Regal Orb" "Orb of Alchemy" "Preserved Jawbone" "Prismatic Alloy" "Swift Alloy" "Thaumaturgic Flux (Level 1)" "Thaumaturgic Flux (Level 13)" "Thaumaturgic Flux (Level 15)" "Thaumaturgic Flux (Level 17)" "Thaumaturgic Flux (Level 19)" "Thaumaturgic Flux (Level 2)" "Thaumaturgic Flux (Level 3)" "Thaumaturgic Flux (Level 4)" "Thaumaturgic Flux (Level 5)" "Thaumaturgic Flux (Level 6)" "Thaumaturgic Flux (Level 7)" "Uhtred's Crest of the Chalice" "Vaal Orb" "Venerable Starlit Ore" "Yaomac's Orb of Sacrifice"
@@ -4000,7 +4011,7 @@ Show # %H8 $type->currency->emotions $tier->a !currency_a
 	SetTextColor 255 255 255 255
 	SetBorderColor 255 255 255 255
 	SetBackgroundColor 245 105 90 255
-	PlayAlertSound 1 300
+	CustomAlertSound "ap-best.mp3" 300
 	PlayEffect Red
 	MinimapIcon 0 Red Circle
 
@@ -4084,7 +4095,7 @@ Show # %H8 $type->currency->catalysts $tier->a !currency_a
 	SetTextColor 255 255 255 255
 	SetBorderColor 255 255 255 255
 	SetBackgroundColor 245 105 90 255
-	PlayAlertSound 1 300
+	CustomAlertSound "ap-best.mp3" 300
 	PlayEffect Red
 	MinimapIcon 0 Red Circle
 
@@ -4167,7 +4178,7 @@ Show # %H8 $type->currency->essence $tier->a !currency_a
 	SetTextColor 255 255 255 255
 	SetBorderColor 255 255 255 255
 	SetBackgroundColor 245 105 90 255
-	PlayAlertSound 1 300
+	CustomAlertSound "ap-best.mp3" 300
 	PlayEffect Red
 	MinimapIcon 0 Red Circle
 
@@ -4253,7 +4264,7 @@ Show # %H8 $type->currency->omen $tier->a !currency_a
 	SetTextColor 255 255 255 255
 	SetBorderColor 255 255 255 255
 	SetBackgroundColor 245 105 90 255
-	PlayAlertSound 1 300
+	CustomAlertSound "ap-best.mp3" 300
 	PlayEffect Red
 	MinimapIcon 0 Red Circle
 
@@ -4332,7 +4343,7 @@ Show # $type->uniques $tier->sekhemaring !uniques_a
 	SetTextColor 255 255 255 255
 	SetBorderColor 255 255 255 255
 	SetBackgroundColor 188 96 37 255
-	PlayAlertSound 1 300
+	CustomAlertSound "ap-best.mp3" 300
 	PlayEffect Red
 	MinimapIcon 0 Yellow Star
 
@@ -4359,7 +4370,7 @@ Show # %H8 $type->uniques $tier->t2 !uniques_a
 	SetTextColor 255 255 255 255
 	SetBorderColor 255 255 255 255
 	SetBackgroundColor 188 96 37 255
-	PlayAlertSound 1 300
+	CustomAlertSound "ap-best.mp3" 300
 	PlayEffect Red
 	MinimapIcon 0 Yellow Star
 
@@ -4559,7 +4570,7 @@ Show # %H6 $type->currency->splinter $tier->t1 !fragments_splinter1
 	SetTextColor 255 255 255 255
 	SetBorderColor 255 255 255 255
 	SetBackgroundColor 220 0 255 255
-	PlayAlertSound 1 300
+	CustomAlertSound "ap-best.mp3" 300
 	PlayEffect Red
 	MinimapIcon 0 Red Kite
 
@@ -4625,7 +4636,7 @@ Show # $type->fragments->generic $tier->a !fragments_a
 	SetTextColor 255 255 255 255
 	SetBorderColor 255 255 255 255
 	SetBackgroundColor 220 0 255 255
-	PlayAlertSound 1 300
+	CustomAlertSound "ap-best.mp3" 300
 	PlayEffect Red
 	MinimapIcon 0 Red Hexagon
 
@@ -4689,7 +4700,7 @@ Show # $type->maplike->special $tier->vaultkeysrare !fragments_a
 	SetTextColor 255 255 255 255
 	SetBorderColor 255 255 255 255
 	SetBackgroundColor 220 0 255 255
-	PlayAlertSound 1 300
+	CustomAlertSound "ap-best.mp3" 300
 	PlayEffect Red
 	MinimapIcon 0 Red Hexagon
 
@@ -4709,7 +4720,7 @@ Show # $type->maplike->special $tier->superkeys !fragments_a
 	SetTextColor 255 255 255 255
 	SetBorderColor 255 255 255 255
 	SetBackgroundColor 220 0 255 255
-	PlayAlertSound 1 300
+	CustomAlertSound "ap-best.mp3" 300
 	PlayEffect Red
 	MinimapIcon 0 Red Hexagon
 
@@ -4725,7 +4736,7 @@ Show # $type->miscmapitemsextra $tier->trialkeyultimatumreward !fragments_a
 	SetTextColor 255 255 255 255
 	SetBorderColor 255 255 255 255
 	SetBackgroundColor 220 0 255 255
-	PlayAlertSound 1 300
+	CustomAlertSound "ap-best.mp3" 300
 	PlayEffect Red
 	MinimapIcon 0 Red Hexagon
 
