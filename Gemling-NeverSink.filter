@@ -219,6 +219,16 @@ Show # %H3 $type->gold $tier->any !gold_pilesmall
 	SetBorderColor 0 0 0 255
 	SetBackgroundColor 20 20 0 180
 
+Show # OURS top
+	BaseType == "Mirror of Kalandra" "Hinekora's Lock" "Atziri's Communion" "Aldur's Legacy" "Uul-Netol's Embrace" "Raven-Touched Shard" "Her Declaration" "Silas' Hunger" "Dialla's Desire" "Tangmazu's Reliquary Key" "Rigwald's Ferocity" "Jiquani's Thesis" "Guatelitzi's Thesis" "Uhtred's Exodus" "Tul's Stillness" "Khatal's Rejuvenation" "Omen of the Hunt" "Perfect Flux" "Atalui's Bloodletting" "Tecrod's Gaze" "The Trialmaster's Reliquary Key" "Omen of Secret Compartments" "Vorana's Siege" "Uhtred's Augury" "Carved Majesty" "Xoph's Pyre" "Rakiata's Flow" "Omen of Light" "Seraph's Heart" "Idol of Ralakesh" "Jiquani's Soul Core of Severing" "The Arbiter's Reliquary Key" "Emergent Protection" "Quipolatl's Thesis" "Esh's Radiance" "Emergent Vigour" "Uhtred's Omen" "Xesht's Reliquary Key" "Simulacrum" "Omen of Chance" "Emergent Possibility" "Omen of Sinistral Annulment" "Ulaman's Gaze" "Amanamu's Gaze" "Hyrri's Draw" "Jiquani's Soul Core of Quaking" "Bat Idol" "Omen of Sinistral Erasure" "Breachlord Sac" "Omen of Dextral Annulment" "Omen of Dextral Erasure" "Idol of Greust" "Ancient Jawbone" "Omen of Whittling" "Opiloti's Soul Core of Assault" "Tzamoto's Soul Core of Ferocity" "Greater Rune of Alacrity" "Lundara's Gale" "Ancient Crisis Fragment" "Sevira's Second Signet" "Medved's Felling" "Potent Liquid Ferocity" "Zerphi's Infamy" "Sevira's Third Signet" "Mórrigan's Insight" "Head of the King" "Raven's Reflection" "Weathered Crisis Fragment" "Fracturing Orb" "Faded Crisis Fragment" "Kulemak's Invitation" "Concentrated Liquid Isolation" "Perfect Chaos Orb" "Orb of Extraction" "Jiquani's Soul Core of Malediction" "Omen of Abyssal Echoes" "Perfect Exalted Orb" "Refined Necrotic Catalyst" "Primate Idol" "Ancient Collarbone" "Ancient Potent Liquid Contempt" "Origin Spark" "Ancient Rib" "Architect's Orb" "Vaal Catalysing Infuser" "Soul Core of Azcapa" "Perfect Rebirth Rune" "Perfect Body Rune" "Perfect Robust Rune" "Perfect Desert Rune" "Perfect Glacial Rune"
+	SetFontSize 45
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 255 255 255
+	SetBackgroundColor 200 0 0 255
+	PlayAlertSound 6 300
+	PlayEffect Red
+	MinimapIcon 0 Red Star
+
 Show # OURS chance belt
 	Mirrored False
 	Corrupted False
@@ -3881,6 +3891,17 @@ Show # $type->waystones $tier->restex !utility_unknownitem
 	PlayAlertSound 3 300
 	PlayEffect Pink
 	MinimapIcon 0 Pink Pentagon
+
+Show # OURS currency some
+	Class == "Stackable Currency"
+	BaseType == "Gemcutter's Prism" "Vaal Orb" "Glassblower's Bauble" "Greater Jeweller's Orb" "Greater Regal Orb" "Greater Exalted Orb"
+	SetFontSize 42
+	SetTextColor 0 0 0 255
+	SetBorderColor 0 0 0 255
+	SetBackgroundColor 245 139 87 255
+	PlayAlertSound 1 300
+	PlayEffect White
+	MinimapIcon 1 Yellow Circle
 
 Show # OURS currency low
 	Class == "Stackable Currency"
