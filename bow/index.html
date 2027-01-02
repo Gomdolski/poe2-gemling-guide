@@ -125,7 +125,7 @@ footer{font-size:14px;color:var(--soft)}footer p{max-width:88ch}footer p+p{margi
 <h2>전직은 이 순서로 2포인트씩</h2>
 <p>작은 칸을 먼저 찍고 같은 번호의 큰 칸을 찍어요.</p>
 <div class="asc"><div class="ascmap" id="ascM"></div>
-<ol class="flow"><li><span class="no" style="background:#ffce63;color:#16181b">1</span><b>미덕의 정수</b><em>완료</em><p>고결한 방어막을 줘요. 생명력, 회피, 재생이 쌓이는 보호막이에요. 정신력을 안 먹어요.</p></li><li><span class="no" style="background:#ffce63;color:#16181b">2</span><b>마석 이식</b><em>바꿔야 해요</em><p>지금은 <b>힘</b>이에요. 되돌리고 <b>민첩</b>으로 다시 골라요. 활 스킬이 전부 민첩이라 레벨이 2씩 올라요. 이름이 동작성 이식물로 보여요.</p></li><li><span class="no" style="background:#ffce63;color:#16181b">3</span><b>고급 마석학</b><em>다음, 맵 들어가기 전</em><p>퀄리티가 붙은 스킬에 효과가 하나 더 붙어요. 영상도 꼭 찍으라고 해요.</p></li><li><span class="no" style="background:#ffce63;color:#16181b">4</span><b>마석 징</b><em>맵에서</em><p>힘, 민첩, 지능 보조 젬 중 가장 많이 낀 쪽에 따라 보너스를 줘요. 셋의 개수를 똑같이 맞추면 다 받아요.</p></li></ol></div>
+<ol class="flow"><li><span class="no" style="background:#ffce63;color:#16181b">1</span><b>미덕의 정수</b><em>완료</em><p>고결한 방어막을 줘요. 생명력, 회피, 재생이 쌓이는 보호막이에요. 정신력을 안 먹어요.</p></li><li><span class="no" style="background:#ffce63;color:#16181b">2</span><b>마석 이식</b><em>바꿔야 해요</em><p>지금은 <b>힘</b>이에요. 되돌리고 <b>민첩</b>으로 다시 골라요. 활 스킬이 전부 민첩이라 레벨이 2씩 올라요. 이름이 동작성 이식물로 보여요.</p></li><li><span class="no" style="background:#ffce63;color:#16181b">3</span><b>고급 마석학</b><em>다음, 진 바리야(시련 수 3, 73~74레벨, 약 1엑잘)로</em><p>퀄리티가 붙은 스킬에 효과가 하나 더 붙어요. 영상도 꼭 찍으라고 해요.</p></li><li><span class="no" style="background:#ffce63;color:#16181b">4</span><b>마석 징</b><em>맵에서</em><p>힘, 민첩, 지능 보조 젬 중 가장 많이 낀 쪽에 따라 보너스를 줘요. 셋의 개수를 똑같이 맞추면 다 받아요.</p></li></ol></div>
 </div></section>
 <section class="band" id="backS" hidden><div class="in" id="back"></div></section>
 <section class="band" id="order"><div class="in">
@@ -230,7 +230,7 @@ footer{font-size:14px;color:var(--soft)}footer p{max-width:88ch}footer p+p{margi
 <dt>5막 역병 걸린 지하실</dt><dd><b>정신력 +40</b>. 정신력 스킬을 하나 더 켤 수 있어요.</dd>
 <dt>1막 클리어펠</dt><dd>겨울 늑대의 머리, 냉기 저항 +10%</dd></dl></div>
 <div><h3>고르는 보상</h3><dl style="margin-top:8px">
-<dt>4막 버려진 감옥</dt><dd>정의의 여신. 플라스크 생명력 회복 30%를 골라요.</dd></dl></div>
+<dt>4막 와카파누 섬</dt><dd><b>방어도, 회피, 에너지 보호막 30% 증가</b>를 골라요. 위대한 하얀 것을 잡고 상어 지느러미를 카이마나에게 주면 돼요. 받았는지는 프로필로 확인이 안 돼요.</dd><dt>4막 버려진 감옥</dt><dd>정의의 여신. 플라스크 생명력 회복 30%를 골라요.</dd></dl></div>
 <div><h3>패시브 포인트</h3><dl style="margin-top:8px">
 <dt>최대 10개 더</dt><dd>레벨 60이면 퀘스트까지 다 받았을 때 83포인트인데 지금 73이에요. 안 쓴 포인트가 있는지 먼저 보고, 없으면 4막 뒤 퀘스트를 확인해요.</dd>
 <dt>4막 뒤에 주는 곳</dt><dd>여정의 끝, 죽음의 전당, 대 투기장, 쾌락의 굴, 오리아나의 꿈, 지구라트 피난처</dd></dl></div>
@@ -301,11 +301,12 @@ const ico=(h,w=22)=>`<svg class="ico" width="${w}" height="22" viewBox="${-w/2} 
 const nodes=D.nodes.map(([id,x,y,k,t])=>({id,x,y,k,n:D.T[t][0],e:D.T[t][1]})),by={};nodes.forEach(n=>by[n.id]=n);
 const S0={id:D.sid,x:D.start[0],y:D.start[1],k:'S',n:'시작',e:''};
 const E=D.edges.map(([a,b])=>[nodes[a],nodes[b]]).concat(D.se.map(i=>[S0,by[i]]));
-const G=P.G,own={};G.forEach((g,k)=>{g.no=k+1;g.ids.forEach(i=>own[i]=g)});
+const G=P.G,own={};G.forEach((g,k)=>{g.no=k+1;g.ids.forEach(i=>own[i]??=g)});
 const [X0,X1,Y0,Y1]=D.box,BW=X1-X0,BH=Y1-Y0,map=$('map'),tip=$('tip');
 const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 let st=P.stage,sc=16,sel=null,badge={},hover=null;
 {const v=get(P.key+'-stage2');if(v!==null&&P.ST[+v])st=+v}
+if(P.rev&&get(P.key+'-rev')!==P.rev){try{localStorage.removeItem(P.key+'-done');localStorage.removeItem(P.key+'-seed')}catch(e){}put(P.key+'-rev',P.rev)}
 let done=new Set(P.done);{const v=get(P.key+'-done');if(v!==null)done=new Set(v.split(',').filter(Boolean).map(Number))}
 // 안내서의 '이미 찍은 번호'가 바뀌면, 예전에 저장된 체크에 한 번만 더한다
 if(get(P.key+'-seed')!==P.done.join()){P.done.forEach(k=>done.add(k));put(P.key+'-seed',P.done.join());if(get(P.key+'-done')!==null)put(P.key+'-done',[...done].join())}
@@ -373,7 +374,7 @@ function side(){const s=P.ST[st],c=count(),t=c[0]+Math.max(c[1],c[2]),T=todo(),n
 function lists(){const L=G.filter(g=>g.s===st);$('orderP').innerHTML=P.ST[st].o||P.o;
  $('lists').innerHTML=L.map(g=>{const w=gw(g),d=done.has(g.no);return `<li class="w${w}${d?' done':''}"><button data-k="${g.no}"><span class="no">${g.no}</span><span><b>${g.n}</b> <span class="tag w${w}">${WS[w]}</span><small>${g.e}</small><small>${cnt(g)}</small></span></button><label><input type="checkbox" id="c${g.no}" data-c="${g.no}"${d?' checked':''}>찍었어요</label></li>`}).join('');
  const b=P.ST[st].back;$('backS').hidden=!b;if(b)$('back').innerHTML=`<h2>${b.t}</h2><p>${b.p}</p><ol class="flow cols two" style="gap:0 34px">${b.l.map((x,i)=>`<li><span class="no">${i+1}</span><b>${x[0]}</b><p>${x[1]}</p></li>`).join('')}</ol>`}
-function sets(){const S=P.SET,c=count(),V=G.map(g=>({g,on:g.ids.filter(on)})).filter(v=>v.on.length),sk=w=>P.SK[st].filter(k=>P.C[k][2]===w).map(k=>P.C[k][0]);
+function sets(){const S=P.SET,c=count(),V=G.filter(g=>g.s<=st).map(g=>({g,on:g.ids.filter(on)})).filter(v=>v.on.length),sk=w=>P.SK[st].filter(k=>P.C[k][2]===w).map(k=>P.C[k][0]);
  const H='<h2>무기 1번과 2번에 찍을 것</h2>';
  if(!c[1]&&!c[2]){$('setB').innerHTML=H+`<p>이 단계는 세트로 나눌 칸이 없어요. ${c[0]}칸 전부 공통으로 찍어요.</p>${S.n[st]?`<p class="pick">${S.n[st]}</p>`:''}`;return}
  const box=w=>{const L=V.map(v=>({...v,I:v.on.filter(i=>wof(i)===w)})).filter(v=>v.I.length);
