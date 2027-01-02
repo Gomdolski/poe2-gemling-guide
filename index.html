@@ -347,7 +347,7 @@ const [X0,X1,Y0,Y1]=D.box,BW=X1-X0,BH=Y1-Y0,map=$('map'),tip=$('tip');
 const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 let st=P.stage,sc=16,sel=null,badge={},hover=null;
 {const v=get(P.key+'-stage2');if(v!==null&&P.ST[+v])st=+v}
-if(P.rev&&get(P.key+'-rev')!==P.rev){try{localStorage.removeItem(P.key+'-done');localStorage.removeItem(P.key+'-seed')}catch(e){}put(P.key+'-rev',P.rev)}
+if(P.rev&&get(P.key+'-rev')!==P.rev){try{localStorage.removeItem(P.key+'-done');localStorage.removeItem(P.key+'-seed')}catch(e){}st=P.stage;put(P.key+'-stage2',st);put(P.key+'-rev',P.rev)}
 let done=new Set(P.done);{const v=get(P.key+'-done');if(v!==null)done=new Set(v.split(',').filter(Boolean).map(Number))}
 // 안내서의 '이미 찍은 번호'가 바뀌면, 예전에 저장된 체크에 한 번만 더한다
 if(get(P.key+'-seed')!==P.done.join()){P.done.forEach(k=>done.add(k));put(P.key+'-seed',P.done.join());if(get(P.key+'-done')!==null)put(P.key+'-done',[...done].join())}
