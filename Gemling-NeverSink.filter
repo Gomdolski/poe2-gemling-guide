@@ -1010,11 +1010,18 @@ Show # $type->decorators->rareeg $tier->corruptedraresimplicit !exotics_corrupth
 #	PlayEffect Yellow
 #	MinimapIcon 1 Yellow Diamond
 
+Show # OURS greatbow
+	Rarity Rare
+	Class == "Bows"
+	BaseType == "Greatbow" "Warbow"
+	SetFontSize 28
+	SetTextColor 255 235 70 255
+	SetBackgroundColor 0 0 0 160
+
 Show # OURS mine weapon high
 	UnidentifiedItemTier >= 3
 	Rarity Rare
-	Class == "Crossbows"
-	BaseType == "Construct Crossbow" "Blackfire Crossbow" "Taut Crossbow" "Robust Crossbow" "Piercing Crossbow" "Painted Crossbow" "Twin Crossbow" "Cumbrous Crossbow" "Dedalian Crossbow" "Esoteric Crossbow" "Bleak Crossbow" "Stout Crossbow" "Flexed Crossbow" "Engraved Crossbow" "Intricate Crossbow" "Desolate Crossbow" "Infernal Crossbow" "Gemini Crossbow" "Elegant Crossbow" "Extravagant Crossbow" "Runeforged Piercing Crossbow"
+	Class == "Bows" "Quivers"
 	SetFontSize 45
 	SetTextColor 0 0 0 255
 	SetBorderColor 255 255 255 255
@@ -1027,8 +1034,8 @@ Show # OURS mine armour high
 	UnidentifiedItemTier >= 3
 	Rarity Rare
 	Class == "Body Armours" "Boots" "Gloves" "Helmets"
-	BaseEnergyShield 0
-	BaseArmour > 0
+	BaseEvasion > 0
+	BaseArmour 0
 	SetFontSize 45
 	SetTextColor 0 0 0 255
 	SetBorderColor 255 255 255 255
@@ -1052,8 +1059,7 @@ Show # OURS mine jewellery high
 Show # OURS mine weapon campaign
 	AreaLevel <= 65
 	Rarity Rare
-	Class == "Crossbows"
-	BaseType == "Construct Crossbow" "Blackfire Crossbow" "Taut Crossbow" "Robust Crossbow" "Piercing Crossbow" "Painted Crossbow" "Twin Crossbow" "Cumbrous Crossbow" "Dedalian Crossbow" "Esoteric Crossbow" "Bleak Crossbow" "Stout Crossbow" "Flexed Crossbow" "Engraved Crossbow" "Intricate Crossbow" "Desolate Crossbow" "Infernal Crossbow" "Gemini Crossbow" "Elegant Crossbow" "Extravagant Crossbow" "Runeforged Piercing Crossbow"
+	Class == "Bows" "Quivers"
 	SetFontSize 45
 	SetTextColor 0 0 0 255
 	SetBorderColor 255 255 255 255
@@ -1085,8 +1091,7 @@ Show # OURS mine jewellery
 
 Show # OURS mine weapon
 	Rarity Rare
-	Class == "Crossbows"
-	BaseType == "Construct Crossbow" "Blackfire Crossbow" "Taut Crossbow" "Robust Crossbow" "Piercing Crossbow" "Painted Crossbow" "Twin Crossbow" "Cumbrous Crossbow" "Dedalian Crossbow" "Esoteric Crossbow" "Bleak Crossbow" "Stout Crossbow" "Flexed Crossbow" "Engraved Crossbow" "Intricate Crossbow" "Desolate Crossbow" "Infernal Crossbow" "Gemini Crossbow" "Elegant Crossbow" "Extravagant Crossbow" "Runeforged Piercing Crossbow"
+	Class == "Bows" "Quivers"
 	SetFontSize 40
 	SetTextColor 0 0 0 255
 	SetBorderColor 0 0 0 255
@@ -1097,8 +1102,8 @@ Show # OURS mine armour
 	AreaLevel <= 64
 	Rarity Rare
 	Class == "Body Armours" "Boots" "Gloves" "Helmets"
-	BaseEnergyShield 0
-	BaseArmour > 0
+	BaseEvasion > 0
+	BaseArmour 0
 	SetFontSize 40
 	SetTextColor 0 0 0 255
 	SetBorderColor 0 0 0 255
@@ -5562,7 +5567,7 @@ Hide # OURS campaign normal
 
 Hide # OURS campaign magic
 	Rarity Magic
-	Class == "Body Armours" "Boots" "Bows" "Bucklers" "Crest Shields" "Daggers" "Foci" "Gloves" "Helmets" "One Hand Maces" "One Hand Swords" "Quarterstaves" "Quivers" "Sceptres" "Spears" "Staves" "Talismans" "Targes" "Tower Shields" "Traps" "Two Hand Maces" "Two Hand Swords" "Wands" "Amulets" "Belts" "Rings"
+	Class == "Body Armours" "Boots" "Bucklers" "Crest Shields" "Crossbows" "Daggers" "Foci" "Gloves" "Helmets" "One Hand Maces" "One Hand Swords" "Quarterstaves" "Quivers" "Sceptres" "Spears" "Staves" "Talismans" "Targes" "Tower Shields" "Traps" "Two Hand Maces" "Two Hand Swords" "Wands" "Amulets" "Belts" "Rings"
 	AreaLevel >= 45
 	AreaLevel <= 64
 	SetFontSize 18
